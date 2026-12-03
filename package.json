@@ -1,0 +1,18 @@
+{
+  "name": "pokedex-glass",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Liquid Glass 风格的宝可梦全国图鉴",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "build": "node scripts/fetch.mjs && node scripts/images.mjs",
+    "fetch": "node scripts/fetch.mjs",
+    "images": "node scripts/images.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5",
+    "undici": "^8.13.1"
+  }
+}
