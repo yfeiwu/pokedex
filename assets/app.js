@@ -983,6 +983,17 @@ el.toTop.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
+/* 左上角 logo：点击时精灵球开合放光 */
+const brandEl = document.querySelector('.brand');
+let pbTimer = 0;
+brandEl?.addEventListener('click', () => {
+  brandEl.classList.remove('is-opening');
+  void brandEl.offsetWidth;
+  brandEl.classList.add('is-opening');
+  clearTimeout(pbTimer);
+  pbTimer = setTimeout(() => brandEl.classList.remove('is-opening'), 1020);
+});
+
 function diceRoll(btn) {
   if (!btn) return;
   btn.classList.remove('is-rolling');
