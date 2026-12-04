@@ -976,19 +976,41 @@ $('#exploreBtn').addEventListener('click', () => {
 });
 
 el.toTop.addEventListener('click', () => {
+  el.toTop.classList.remove('is-launch');
+  void el.toTop.offsetWidth;
+  el.toTop.classList.add('is-launch');
+  el.toTop.addEventListener('animationend', () => el.toTop.classList.remove('is-launch'), { once: true });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-function surprise() {
+function diceRoll(btn) {
+  if (!btn) return;
+  btn.classList.remove('is-rolling');
+  void btn.offsetWidth;
+  btn.classList.add('is-rolling');
+  btn.addEventListener('animationend', () => btn.classList.remove('is-rolling'), { once: true });
+}
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let surpriseTimer = 0;
+
+function surprise(e) {
+  diceRoll(e?.currentTarget);
   const pool = state.view.length ? state.view : state.all;
   const p = pool[Math.floor(Math.random() * pool.length)];
   if (!p) return;
   setHero(p.id);
-  openDetail(p.id);
   el.heroPanel.animate(
     [{ transform: 'scale(.96)', filter: 'brightness(1.12)' }, { transform: 'scale(1)', filter: 'brightness(1)' }],
     { duration: 560, easing: 'cubic-bezier(.32,1.4,.36,1)' }
   );
+  // 让骰子翻滚可见，再打开详情，避免抽屉遮罩立刻糊掉动效
+  clearTimeout(surpriseTimer);
+  if (reduceMotion) {
+    openDetail(p.id);
+  } else {
+    surpriseTimer = setTimeout(() => openDetail(p.id), 430);
+  }
 }
 $('#surpriseBtn').addEventListener('click', surprise);
 $('#surpriseBtn2').addEventListener('click', surprise);
