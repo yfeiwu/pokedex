@@ -28,7 +28,7 @@ async function getJSON(url, tries = 7) {
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 30000);
-      const res = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'pokedex-glass/1.0' } });
+      const res = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'pokedex/1.0' } });
       clearTimeout(timer);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const json = await res.json();

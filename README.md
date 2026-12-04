@@ -1,6 +1,6 @@
 # 宝可梦全国图鉴 · Liquid Pokédex
 
-**在线演示：https://yfeiwu.github.io/pokedex-glass/**
+**在线演示：https://yfeiwu.github.io/pokedex/**
 
 一个纯静态的宝可梦图鉴站点，收录 **第 1–9 世代共 1025 只**宝可梦。无框架、无构建步骤、运行时零外部请求，界面采用 Liquid Glass（液态玻璃）视觉风格。
 
@@ -29,7 +29,7 @@
 ## 目录结构
 
 ```
-pokedex-glass/
+pokedex/
 ├── index.html            # 单页入口
 ├── server.mjs            # 本地静态服务器（含 MIME 与缓存头）
 ├── assets/
@@ -84,7 +84,7 @@ npm run build        # 等价于 fetch + images
 站点由 **GitHub Pages** 托管，源为 `main` 分支根目录：
 
 - 仓库根目录的 `.nojekyll` 关闭 Jekyll 处理，文件按原样发布
-- 所有资源引用均为相对路径，因此可直接在 `/pokedex-glass/` 子路径下运行，无需修改任何代码
+- 所有资源引用均为相对路径，因此可直接在 `/pokedex/` 子路径下运行，无需修改任何代码
 - 推送到 `main` 即自动重建，通常 1 分钟内生效；构建状态见仓库 Actions / Settings → Pages
 - 也可整体复制到任意静态托管（Nginx、对象存储、CDN），无需 Node 运行时
 
