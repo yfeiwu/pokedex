@@ -2404,3 +2404,46 @@ main {
   .to-top { width: 40px; height: 40px; right: 14px; bottom: 14px; }
 }
 
+
+/* ---------- 点选卡片：翻牌后打开详情 ---------- */
+.card.is-flip {
+  position: relative;
+  z-index: 30;
+  pointer-events: none;
+  animation: cardFlip .6s linear both;
+  will-change: transform;
+}
+
+/* 线性关键帧：中段快速转过背面，收尾缓慢落定 */
+@keyframes cardFlip {
+  0%   { transform: perspective(1100px) rotateY(0deg) scale(1); }
+  12%  { transform: perspective(1100px) rotateY(-20deg) scale(1.05); }
+  52%  { transform: perspective(1100px) rotateY(300deg) scale(1.075); }
+  80%  { transform: perspective(1100px) rotateY(354deg) scale(1.025); }
+  100% { transform: perspective(1100px) rotateY(360deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.is-flip { animation: none; }
+}
+
+/* 首屏大卡同样翻牌，透视更远以免过度变形 */
+.hero-panel.is-flip {
+  position: relative;
+  z-index: 30;
+  pointer-events: none;
+  animation: heroFlip .6s linear both;
+  will-change: transform;
+}
+
+@keyframes heroFlip {
+  0%   { transform: perspective(1600px) rotateY(0deg) scale(1); }
+  12%  { transform: perspective(1600px) rotateY(-14deg) scale(1.025); }
+  52%  { transform: perspective(1600px) rotateY(300deg) scale(1.045); }
+  80%  { transform: perspective(1600px) rotateY(354deg) scale(1.012); }
+  100% { transform: perspective(1600px) rotateY(360deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-panel.is-flip { animation: none; }
+}

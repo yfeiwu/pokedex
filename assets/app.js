@@ -887,14 +887,14 @@ function filterByType(t) {
 
 el.grid.addEventListener('click', (e) => {
   const card = e.target.closest('.card');
-  if (card) openDetail(Number(card.dataset.id));
+  if (card) openFromCard(card);
 });
 
 el.grid.addEventListener('keydown', (e) => {
   const card = e.target.closest('.card');
   if (card && (e.key === 'Enter' || e.key === ' ')) {
     e.preventDefault();
-    openDetail(Number(card.dataset.id));
+    openFromCard(card);
   }
 });
 
@@ -1005,16 +1005,49 @@ function diceRoll(btn) {
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let surpriseTimer = 0;
 
+/* 卡片翻转：点选后先转一圈，再弹详情 */
+const FLIP_MS = 600;
+let flipTimer = 0;
+
+function flipCard(card) {
+  // 连点重放时先摘掉上一轮监听，避免累积
+  if (card._flipDone) card.removeEventListener('animationend', card._flipDone);
+  card.classList.remove('is-flip');
+  void card.offsetWidth;
+  card.classList.add('is-flip');
+  // animationend 会从子元素冒泡上来，只认卡片自身的动画结束
+  card._flipDone = (e) => {
+    if (e.target !== card) return;
+    card.removeEventListener('animationend', card._flipDone);
+    card._flipDone = null;
+    card.classList.remove('is-flip');
+  };
+  card.addEventListener('animationend', card._flipDone);
+}
+
+function openFromCard(card, forceId) {
+  const id = Number(forceId || card.dataset.id);
+  if (!id) return;
+  clearTimeout(flipTimer);
+  if (reduceMotion) { openDetail(id); return; }
+  // 翻转期间先把分片拉下来，等动画结束再开抽屉就不会空等网络
+  const b = Math.floor((id - 1) / 128);
+  if (!bucketCache.has(b)) {
+    bucketCache.set(b, fetch(`./data/p/${b}.json`).then((r) => r.json()));
+  }
+  flipCard(card);
+  // 等卡片转到背面（约 40%）再滑出抽屉，两段动效不抢
+  flipTimer = setTimeout(() => openDetail(id), Math.round(FLIP_MS * .4));
+}
+
 function surprise(e) {
   diceRoll(e?.currentTarget);
   const pool = state.view.length ? state.view : state.all;
   const p = pool[Math.floor(Math.random() * pool.length)];
   if (!p) return;
   setHero(p.id);
-  el.heroPanel.animate(
-    [{ transform: 'scale(.96)', filter: 'brightness(1.12)' }, { transform: 'scale(1)', filter: 'brightness(1)' }],
-    { duration: 560, easing: 'cubic-bezier(.32,1.4,.36,1)' }
-  );
+  // 大卡也跟着翻一圈，与点选网格卡片一致
+  flipCard(el.heroPanel);
   // 让骰子翻滚可见，再打开详情，避免抽屉遮罩立刻糊掉动效
   clearTimeout(surpriseTimer);
   if (reduceMotion) {
@@ -1028,7 +1061,7 @@ $('#surpriseBtn2').addEventListener('click', surprise);
 
 el.heroPanel.addEventListener('click', () => {
   const id = Number(el.heroPanel.dataset.id || 25);
-  openDetail(id);
+  openFromCard(el.heroPanel, id);
 });
 
 el.scrim.addEventListener('click', () => closeDetail());
