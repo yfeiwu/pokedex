@@ -991,7 +991,7 @@ brandEl?.addEventListener('click', () => {
   void brandEl.offsetWidth;
   brandEl.classList.add('is-opening');
   clearTimeout(pbTimer);
-  pbTimer = setTimeout(() => brandEl.classList.remove('is-opening'), 1020);
+  pbTimer = setTimeout(() => brandEl.classList.remove('is-opening'), 1270);
 });
 
 function diceRoll(btn) {
