@@ -409,7 +409,7 @@ function renderBatch() {
     node.querySelector('.card-name').textContent = p.name;
     node.querySelector('.card-en').textContent = p.en;
     node.querySelector('.type-chips').innerHTML = p.types
-      .map((t) => `<span class="type-chip" style="--tc:${typeColor(t)}">${typeName(t)}</span>`)
+      .map((t) => `<button type="button" class="type-chip type-chip--action" data-type="${t}" style="--tc:${typeColor(t)}" title="筛选${typeName(t)}属性">${typeName(t)}</button>`)
       .join('');
 
     const fav = node.querySelector('.fav-toggle');
@@ -509,7 +509,7 @@ function setHero(id) {
   img.src = art(p.id, 'f');
   img.alt = p.name;
   $('#heroTypes').innerHTML = p.types
-    .map((t) => `<span class="type-chip" style="--tc:${typeColor(t)}">${typeName(t)}</span>`)
+    .map((t) => `<button type="button" class="type-chip type-chip--action" data-type="${t}" style="--tc:${typeColor(t)}" title="筛选${typeName(t)}属性">${typeName(t)}</button>`)
     .join('');
   el.heroPanel.dataset.id = p.id;
 }
@@ -741,7 +741,7 @@ function detailHtml(p) {
     .map(([m, label, note]) => {
       const tone = m >= 2 ? 'weak' : m === 0 ? 'none' : 'safe';
       const chips = mu.get(m)
-        .map((t) => `<span class="type-chip" style="--tc:${typeColor(t)}">${typeName(t)}</span>`)
+        .map((t) => `<button type="button" class="type-chip type-chip--action" data-type="${t}" style="--tc:${typeColor(t)}" title="筛选${typeName(t)}属性">${typeName(t)}</button>`)
         .join('');
       return `<div class="mu-row"><span class="mu-label is-${tone}" title="${note}">${label}</span><div class="mu-chips">${chips}</div></div>`;
     }).join('');
@@ -886,11 +886,18 @@ function filterByType(t) {
 }
 
 el.grid.addEventListener('click', (e) => {
+  // 卡片里的属性徽章优先于整卡点击：直接筛选，不打开详情
+  const typeBtn = e.target.closest('[data-type]');
+  if (typeBtn) {
+    filterByType(typeBtn.dataset.type);
+    return;
+  }
   const card = e.target.closest('.card');
   if (card) openFromCard(card);
 });
 
 el.grid.addEventListener('keydown', (e) => {
+  if (e.target.closest('[data-type]')) return;
   const card = e.target.closest('.card');
   if (card && (e.key === 'Enter' || e.key === ' ')) {
     e.preventDefault();
@@ -1059,7 +1066,12 @@ function surprise(e) {
 $('#surpriseBtn').addEventListener('click', surprise);
 $('#surpriseBtn2').addEventListener('click', surprise);
 
-el.heroPanel.addEventListener('click', () => {
+el.heroPanel.addEventListener('click', (e) => {
+  const typeBtn = e.target.closest('[data-type]');
+  if (typeBtn) {
+    filterByType(typeBtn.dataset.type);
+    return;
+  }
   const id = Number(el.heroPanel.dataset.id || 25);
   openFromCard(el.heroPanel, id);
 });
