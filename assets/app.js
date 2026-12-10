@@ -983,7 +983,7 @@ el.toTop.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-/* 左上角 logo：点击时精灵球开合放光 */
+/* 左上角 logo：点击时球体轻弹、一道高光扫过球面 */
 const brandEl = document.querySelector('.brand');
 let pbTimer = 0;
 brandEl?.addEventListener('click', () => {
@@ -991,7 +991,7 @@ brandEl?.addEventListener('click', () => {
   void brandEl.offsetWidth;
   brandEl.classList.add('is-opening');
   clearTimeout(pbTimer);
-  pbTimer = setTimeout(() => brandEl.classList.remove('is-opening'), 1270);
+  pbTimer = setTimeout(() => brandEl.classList.remove('is-opening'), 760);
 });
 
 function diceRoll(btn) {
