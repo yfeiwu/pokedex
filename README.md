@@ -13,7 +13,7 @@
 - 部署形态：纯静态文件，任何能托管 HTML 的地方都能放，不需要 Node 运行时
 
 <p align="center">
-  <a href="https://yfeiwu.github.io/pokedex/">
+  <a href="docs/preview.jpg" title="查看原图（1600×758）">
     <img src="docs/preview.jpg" alt="Liquid Pokédex 首屏：玻璃拟态卡片、皮卡丘详情面板，以及属性与世代筛选条" width="1200">
   </a>
 </p>
