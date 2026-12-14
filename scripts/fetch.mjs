@@ -1,4 +1,5 @@
-// 从 PokeAPI 抓取全国图鉴数据，生成前端可直接消费的分块 JSON
+// SPDX-License-Identifier: MIT · Copyright (c) 2026 yfeiwu
+// 从 PokéAPI 抓取全国图鉴数据，生成前端可直接消费的分块 JSON
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { ProxyAgent, setGlobalDispatcher } from 'undici';

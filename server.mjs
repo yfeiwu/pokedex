@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT · Copyright (c) 2026 yfeiwu
 // 本地静态服务器：正确的 MIME 与 gzip，用于预览
 import http from 'node:http';
 import fs from 'node:fs/promises';

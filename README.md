@@ -318,7 +318,9 @@ POKEDEX_PROXY=http://127.0.0.1:1080 npm run fetch     # 指定代理
 
 ## 数据来源
 
-基础数据来自 [PokéAPI](https://pokeapi.co)（`pokeapi.co/api/v2`）：物种、属性、种族值、特性、蛋组、图鉴描述、进化链。立绘取自 pokemon.com 官方美术图，本地裁剪后转码。叫声来自 PokéAPI 的 cries 仓库，转成 AAC-LC。
+基础数据来自 [PokéAPI](https://pokeapi.co)（`pokeapi.co/api/v2`）：物种、属性、种族值、特性、蛋组、图鉴描述、进化链。立绘取自 pokemon.com 官方美术图（`assets.pokemon.com`），本地裁剪后转码。叫声来自 PokéAPI 的 cries 仓库，转成 AAC-LC。
+
+上游数据的所有权不因接口开放而转移：PokéAPI 是社区维护的公开接口，其内容仍属宝可梦系列权利人，详见 [NOTICE](NOTICE)。
 
 属性、能力、蛋组、成长速度、颜色、栖息地、地区这些中文标签 PokéAPI 不提供，映射表手工维护在 `assets/app.js` 中。
 
@@ -357,4 +359,8 @@ POKEDEX_PROXY=http://127.0.0.1:1080 npm run fetch     # 指定代理
 
 MIT 允许自由使用、修改、再分发代码，只需保留版权声明与许可全文；但**不能**把立绘、叫声、图鉴数据当作 MIT 内容再分发。
 
-本项目为非商业同人作品，仅供学习与个人浏览。宝可梦相关的名称、图像、音频与文本版权归 Nintendo / Creatures Inc. / GAME FREAK inc. 所有；权利人提出异议时会移除相关素材。
+仓库不含第三方运行时代码，因此在 MIT 之外无需附带其他开源许可；构建期依赖 sharp（Apache-2.0）与 undici（MIT）不随仓库分发，明细见 [NOTICE](NOTICE#第三方代码)。
+
+各源文件（`index.html`、`assets/styles.css`、`assets/app.js`、`server.mjs`、`scripts/*.mjs`）首部均带 `SPDX-License-Identifier: MIT` 与版权行，便于机器识别与二次分发时保留声明。
+
+本项目为非商业同人作品，仅供学习与个人浏览。宝可梦相关的名称、图像、音频与文本版权归 Nintendo / Creatures Inc. / GAME FREAK inc. 所有；Pokémon、宝可梦及角色名为其商标或注册商标，本项目与 Nintendo、Creatures Inc.、GAME FREAK inc.、The Pokémon Company 无隶属、赞助或授权关系。权利人提出异议时会移除相关素材。

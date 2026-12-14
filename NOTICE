@@ -1,4 +1,4 @@
-# NOTICE — 第三方素材与数据说明
+# NOTICE — 第三方素材、数据与商标说明
 
 本仓库的 **代码** 以 MIT 许可发布，见 [LICENSE](LICENSE)。以下内容 **不在 MIT 许可范围内**，其权利归各自所有者。
 
@@ -6,18 +6,39 @@
 
 | 路径 / 内容 | 来源 | 说明 |
 |---|---|---|
-| `assets/img/t/**`、`assets/img/f/**` | pokemon.com 官方美术图 | 宝可梦立绘，本地裁剪缩放并转 AVIF |
+| `assets/img/t/**`、`assets/img/f/**` | pokemon.com 官方美术图（`assets.pokemon.com`） | 宝可梦立绘，本地裁剪、缩放并转码为 AVIF |
 | `assets/cries/**` | PokéAPI cries 仓库 | 游戏内叫声，转码为 AAC-LC / M4A |
-| `data/**` | PokéAPI（`pokeapi.co/api/v2`） | 由上游数据整理出的 JSON |
-| 页面中出现的名称、属性、种族值、图鉴文本 | 宝可梦系列作品 | 中文标签映射表为本项目手工整理，但底层事实数据源自上述作品 |
+| `data/**` | PokéAPI（`pokeapi.co/api/v2`） | 由上游数据整理出的 JSON，含物种、属性、种族值、特性、蛋组、图鉴文本、进化链 |
+| 页面中出现的名称与文本 | 宝可梦系列作品 | 中文标签映射表（属性、能力、蛋组、成长速度、颜色、栖息地、地区）为本项目手工整理，底层事实数据仍源自上述作品 |
+| `docs/preview.jpg` | 本项目对线上页面的截图 | 截图内容含角色立绘，同素材处理，不适用 MIT |
+| 精灵球图标（`index.html` 内联 SVG 与 favicon） | 本项目自行绘制 | 图形为原创，但所模仿的精灵球外观属于权利人商业标识 |
+
+## 字体
+
+页面不加载任何网络字体或自带字体文件，字体族全部为系统字体栈（`-apple-system`、`PingFang SC`、`Segoe UI`、`ui-monospace` 等），因此不涉及字体授权，也没有需要随附的字体许可。
 
 ## 权利归属
 
-宝可梦相关的名称、图像、音频与文本版权归 **Nintendo / Creatures Inc. / GAME FREAK inc.** 所有。PokéAPI 为社区维护的开放接口，其数据本身同样受上述权利约束。
+宝可梦相关的名称、图像、音频与文本，其版权归 **Nintendo / Creatures Inc. / GAME FREAK inc.** 所有。
+
+- Pokémon、宝可梦、精灵宝可梦及角色名称为上述公司的商标或注册商标。
+- 本项目与 Nintendo、Creatures Inc.、GAME FREAK inc.、The Pokémon Company 均无隶属、赞助或授权关系。
+- PokéAPI 为社区维护的开放接口（`https://pokeapi.co`），其数据本身同样受上述权利约束，不因接口开放而进入公有领域。
+
+## 第三方代码
+
+本仓库不含任何第三方运行时代码：`index.html`、`assets/styles.css`、`assets/app.js`、`server.mjs`、`scripts/**` 均为本项目自写，未内置或改写任何开源库，因此无需附带其他项目的许可声明。
+
+构建与抓取阶段使用了以下依赖，仅通过 `npm install` 安装、**不随仓库分发**（`node_modules/` 已在 `.gitignore` 中排除）：
+
+| 依赖 | 用途 | 许可 |
+|---|---|---|
+| [sharp](https://sharp.pixelplumbing.com/) | 立绘裁剪、缩放、AVIF 转码 | Apache-2.0 |
+| [undici](https://undici.nodejs.org/) | 抓取时的 HTTP 客户端与代理支持 | MIT |
 
 ## 使用范围
 
 - 本项目为非商业同人作品，仅供学习、研究与个人浏览。
-- MIT 许可仅适用于代码：可自由复制、修改、分发，但需保留版权声明。
+- MIT 许可仅适用于代码：可自由复制、修改、分发，但需保留版权声明与许可全文。
 - 素材不可按 MIT 再分发。若要将立绘、叫声或数据用于商业用途、公开分发或其他项目，请自行向权利人取得授权。
 - 若权利人认为本仓库内容不当，提出后即行移除相关素材。

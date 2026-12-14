@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT · Copyright (c) 2026 yfeiwu
 // 下载官方美术图，裁掉透明边距并输出双尺寸 AVIF
 import fs from 'node:fs/promises';
 import path from 'node:path';

@@ -1,5 +1,7 @@
 /* ============================================================
    Liquid Pokédex — 应用逻辑
+   SPDX-License-Identifier: MIT · Copyright (c) 2026 yfeiwu
+   本文件属代码部分，按 MIT 授权；立绘、叫声、数据见 NOTICE
    ============================================================ */
 
 const art = (id, size = 't') => `assets/img/${size}/${id}.avif`;
