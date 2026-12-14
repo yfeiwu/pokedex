@@ -2,6 +2,7 @@
   "name": "pokedex",
   "version": "1.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Liquid Glass 风格的宝可梦全国图鉴",
   "scripts": {

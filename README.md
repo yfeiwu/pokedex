@@ -3,6 +3,7 @@
 [![在线演示](https://img.shields.io/badge/demo-yfeiwu.github.io%2Fpokedex-3C5A99?style=flat-square)](https://yfeiwu.github.io/pokedex/)
 ![技术栈](https://img.shields.io/badge/stack-vanilla%20JS%20%C2%B7%20no%20build-6B7A90?style=flat-square)
 ![数据](https://img.shields.io/badge/data-1025%20Pok%C3%A9mon-D94A3A?style=flat-square)
+![许可](https://img.shields.io/badge/license-MIT%20(code%20only)-3DA639?style=flat-square)
 
 第 1–9 世代（No.001–No.1025）全国图鉴，纯静态站点：无框架、无构建产物、无后端。克隆下来即可运行，运行时只读自身静态文件，不请求任何外部服务。
 
@@ -29,7 +30,7 @@
 - [数据来源](#数据来源)
 - [已知限制](#已知限制)
 - [常见问题](#常见问题)
-- [声明](#声明)
+- [许可与声明](#许可与声明)
 
 ## 功能特性
 
@@ -76,6 +77,8 @@ pokedex/
 ├── server.mjs              # 本地预览服务器（MIME、gzip、缓存头），零依赖
 ├── package.json            # 仅提供 npm 脚本，预览不依赖任何包
 ├── .nojekyll               # 关闭 GitHub Pages 的 Jekyll 处理
+├── LICENSE                 # MIT，仅覆盖代码
+├── NOTICE                  # 第三方素材与数据授权说明
 ├── assets/
 │   ├── styles.css          # 样式，主题由 CSS 变量驱动
 │   ├── app.js              # 全部交互逻辑
@@ -342,6 +345,16 @@ POKEDEX_PROXY=http://127.0.0.1:1080 npm run fetch     # 指定代理
 | 子路径部署后 404 | `data/`、`assets/` 未与 `index.html` 保持同级；代码使用相对路径，位置一致即可 |
 | 改版后仍看到旧样式 | `index.html` 被缓存，或 CDN 未刷新；见缓存策略表 |
 
-## 声明
+## 许可与声明
 
-非商业同人项目。宝可梦相关的名称、图像与音频版权归 Nintendo / Creatures Inc. / GAME FREAK inc. 所有；代码部分供学习参考，再分发时请自行评估素材授权。
+代码与素材分开授权，边界如下：
+
+| 范围 | 内容 | 授权 |
+|---|---|---|
+| 代码 | `index.html`、`assets/styles.css`、`assets/app.js`、`server.mjs`、`scripts/**` | MIT，见 [LICENSE](LICENSE) |
+| 素材 | `assets/img/**`、`assets/cries/**` | 不适用 MIT，版权归权利人，见 [NOTICE](NOTICE) |
+| 数据 | `data/**`（含由上游整理的 JSON） | 不适用 MIT，同素材处理，见 [NOTICE](NOTICE) |
+
+MIT 允许自由使用、修改、再分发代码，只需保留版权声明与许可全文；但**不能**把立绘、叫声、图鉴数据当作 MIT 内容再分发。
+
+本项目为非商业同人作品，仅供学习与个人浏览。宝可梦相关的名称、图像、音频与文本版权归 Nintendo / Creatures Inc. / GAME FREAK inc. 所有；权利人提出异议时会移除相关素材。
