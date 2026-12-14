@@ -11,6 +11,12 @@
 - 在线演示：https://yfeiwu.github.io/pokedex/
 - 部署形态：纯静态文件，任何能托管 HTML 的地方都能放，不需要 Node 运行时
 
+<p align="center">
+  <a href="https://yfeiwu.github.io/pokedex/">
+    <img src="docs/preview.jpg" alt="Liquid Pokédex 首屏：玻璃拟态卡片、皮卡丘详情面板，以及属性与世代筛选条" width="100%">
+  </a>
+</p>
+
 ## 目录
 
 - [功能特性](#功能特性)
@@ -77,6 +83,8 @@ pokedex/
 │   ├── img/f/              # 立绘 480px AVIF，1025 张
 │   └── cries/              # 叫声 M4A，1025 条
 ├── data/                   # 运行时读取的 JSON，见上表
+├── docs/
+│   └── preview.jpg         # README 首屏预览图，站点运行时不引用
 └── scripts/
     ├── fetch.mjs           # 抓取 PokéAPI，生成 data/*.json
     └── images.mjs          # 下载官方立绘、裁剪、缩放、转 AVIF
