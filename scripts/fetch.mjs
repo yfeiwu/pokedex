@@ -3,8 +3,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { ProxyAgent, setGlobalDispatcher } from 'undici';
 
-const PROXY = process.env.POKEDEX_PROXY || 'http://127.0.0.1:7890';
-setGlobalDispatcher(new ProxyAgent(PROXY));
+// 代理：POKEDEX_PROXY 指定地址；设为空或 off 则直连
+const PROXY = process.env.POKEDEX_PROXY ?? 'http://127.0.0.1:7890';
+if (PROXY && PROXY !== 'off') setGlobalDispatcher(new ProxyAgent(PROXY));
 
 const API = 'https://pokeapi.co/api/v2';
 const ROOT = path.resolve(import.meta.dirname, '..');
