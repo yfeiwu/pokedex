@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://yfeiwu.github.io/pokedex/">
-    <img src="docs/preview.jpg" alt="Liquid Pokédex 首屏：玻璃拟态卡片、皮卡丘详情面板，以及属性与世代筛选条" width="100%">
+    <img src="docs/preview.jpg" alt="Liquid Pokédex 首屏：玻璃拟态卡片、皮卡丘详情面板，以及属性与世代筛选条" width="1200">
   </a>
 </p>
 
