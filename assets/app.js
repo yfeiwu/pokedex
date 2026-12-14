@@ -934,6 +934,14 @@ $('#sortDir').addEventListener('click', () => {
 
 updateDirBtn();
 
+/* 窄屏下搜索框仅剩图标宽度，占位文案退化为短提示，避免被截断 */
+const qPlaceholderMQ = window.matchMedia('(max-width: 520px)');
+function syncPlaceholder() {
+  el.q.placeholder = qPlaceholderMQ.matches ? '搜索…' : '搜索名称、编号或属性…';
+}
+syncPlaceholder();
+qPlaceholderMQ.addEventListener('change', syncPlaceholder);
+
 let qTimer;
 el.q.addEventListener('input', () => {
   clearTimeout(qTimer);
