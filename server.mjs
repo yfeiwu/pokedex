@@ -58,5 +58,5 @@ http.createServer(async (req, res) => {
     res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' }).end('500 ' + e.message);
   }
 }).listen(PORT, () => {
-  console.log(`  Liquid Pokédex → http://localhost:${PORT}`);
+  console.log(`  宝可梦全国图鉴 → http://localhost:${PORT}`);
 });

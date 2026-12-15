@@ -1,4 +1,4 @@
-# Liquid Pokédex
+# 宝可梦全国图鉴
 
 **简体中文** | [English](README.md)
 
@@ -7,7 +7,7 @@
 ![数据](https://img.shields.io/badge/data-1025%20Pok%C3%A9mon-D94A3A?style=flat-square)
 ![许可](https://img.shields.io/badge/license-MIT%20(code%20only)-3DA639?style=flat-square)
 
-第 1–9 世代（No.001–No.1025）全国图鉴，纯静态站点：无框架、无构建产物、无后端。克隆下来即可运行，运行时只读自身静态文件，不请求任何外部服务。
+宝可梦全国图鉴，覆盖第 1–9 世代（No.001–No.1025），纯静态站点：无框架、无构建产物、无后端。克隆下来即可运行，运行时只读自身静态文件，不请求任何外部服务。
 
 界面为 Liquid Glass 风格——半透明玻璃层叠加缓慢漂移的背景光斑，默认深色，可切浅色。
 
@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="docs/preview.jpg" title="查看原图（1600×758）">
-    <img src="docs/preview.jpg" alt="Liquid Pokédex 首屏：玻璃拟态卡片、皮卡丘详情面板，以及属性与世代筛选条" width="1200">
+    <img src="docs/preview.jpg" alt="宝可梦全国图鉴首屏：玻璃拟态卡片、皮卡丘详情面板，以及属性与世代筛选条" width="1200">
   </a>
 </p>
 

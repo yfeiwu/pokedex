@@ -1,4 +1,4 @@
-# Liquid Pokédex
+# Pokémon National Pokédex
 
 **English** | [简体中文](README.zh-CN.md)
 
@@ -7,7 +7,7 @@
 ![Data](https://img.shields.io/badge/data-1025%20Pok%C3%A9mon-D94A3A?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT%20(code%20only)-3DA639?style=flat-square)
 
-A National Pokédex covering Generations 1–9 (No. 001–No. 1025) as a fully static site: no framework, no build step, no backend. Clone it and run — at runtime it reads only its own static files and makes no external requests.
+The Pokémon National Pokédex covers Generations 1–9 (No. 001–No. 1025). It is a fully static site: no framework, no build step, no backend. Clone it and run — at runtime it reads only its own static files and makes no external requests.
 
 The interface follows a Liquid Glass style: translucent glass layers over slowly drifting background lights, dark by default with a light theme toggle.
 
@@ -16,7 +16,7 @@ The interface follows a Liquid Glass style: translucent glass layers over slowly
 
 <p align="center">
   <a href="docs/preview.jpg" title="View original image (1600×758)">
-    <img src="docs/preview.jpg" alt="Liquid Pokédex landing screen: glassmorphism cards, Pikachu detail panel, type and generation filters" width="1200">
+    <img src="docs/preview.jpg" alt="Pokémon National Pokédex landing screen: glassmorphism cards, Pikachu detail panel, type and generation filters" width="1200">
   </a>
 </p>
 

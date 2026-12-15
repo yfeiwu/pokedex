@@ -10,7 +10,7 @@
     "url": "git+https://github.com/yfeiwu/pokedex.git"
   },
   "type": "module",
-  "description": "Liquid Glass 风格的宝可梦全国图鉴",
+  "description": "宝可梦全国图鉴（第 1–9 世代，1025 只），纯静态站点",
   "scripts": {
     "start": "node server.mjs",
     "dev": "node server.mjs",
