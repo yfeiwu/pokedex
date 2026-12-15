@@ -10,7 +10,7 @@
     "url": "git+https://github.com/yfeiwu/pokedex.git"
   },
   "type": "module",
-  "description": "宝可梦全国图鉴（第 1–9 世代，1025 只），纯静态站点",
+  "description": "Pokémon National Pokédex · 1025 Pokémon, vanilla ES modules | 宝可梦全国图鉴 · 1025 只，原生 ES Module",
   "scripts": {
     "start": "node server.mjs",
     "dev": "node server.mjs",
