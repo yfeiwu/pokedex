@@ -7,27 +7,37 @@
 const art = (id, size = 't') => `assets/img/${size}/${id}.avif`;
 
 const TYPES = {
-  normal:   { zh: '一般', c: '#8F948C' },
-  fire:     { zh: '火',   c: '#E2612A' },
-  water:    { zh: '水',   c: '#3B8AE0' },
-  electric: { zh: '电',   c: '#D2A411' },
-  grass:    { zh: '草',   c: '#4C9A40' },
-  ice:      { zh: '冰',   c: '#45A9B8' },
-  fighting: { zh: '格斗', c: '#BC3A2E' },
-  poison:   { zh: '毒',   c: '#95409C' },
-  ground:   { zh: '地面', c: '#AC8129' },
-  flying:   { zh: '飞行', c: '#7383D6' },
-  psychic:  { zh: '超能力', c: '#DB4472' },
-  bug:      { zh: '虫',   c: '#7E9420' },
-  rock:     { zh: '岩石', c: '#98822F' },
-  ghost:    { zh: '幽灵', c: '#5A519A' },
-  dragon:   { zh: '龙',   c: '#5540CB' },
-  dark:     { zh: '恶',   c: '#57503F' },
-  steel:    { zh: '钢',   c: '#6F7E93' },
-  fairy:    { zh: '妖精', c: '#C9689A' },
+  normal:   { zh: '一般', en: 'Normal',   c: '#8F948C' },
+  fire:     { zh: '火',   en: 'Fire',     c: '#E2612A' },
+  water:    { zh: '水',   en: 'Water',    c: '#3B8AE0' },
+  electric: { zh: '电',   en: 'Electric', c: '#D2A411' },
+  grass:    { zh: '草',   en: 'Grass',    c: '#4C9A40' },
+  ice:      { zh: '冰',   en: 'Ice',      c: '#45A9B8' },
+  fighting: { zh: '格斗', en: 'Fighting', c: '#BC3A2E' },
+  poison:   { zh: '毒',   en: 'Poison',   c: '#95409C' },
+  ground:   { zh: '地面', en: 'Ground',   c: '#AC8129' },
+  flying:   { zh: '飞行', en: 'Flying',   c: '#7383D6' },
+  psychic:  { zh: '超能力', en: 'Psychic', c: '#DB4472' },
+  bug:      { zh: '虫',   en: 'Bug',      c: '#7E9420' },
+  rock:     { zh: '岩石', en: 'Rock',     c: '#98822F' },
+  ghost:    { zh: '幽灵', en: 'Ghost',    c: '#5A519A' },
+  dragon:   { zh: '龙',   en: 'Dragon',   c: '#5540CB' },
+  dark:     { zh: '恶',   en: 'Dark',     c: '#57503F' },
+  steel:    { zh: '钢',   en: 'Steel',    c: '#6F7E93' },
+  fairy:    { zh: '妖精', en: 'Fairy',    c: '#C9689A' },
 };
 
-const GENS = { 1: '关都', 2: '城都', 3: '丰缘', 4: '神奥', 5: '合众', 6: '卡洛斯', 7: '阿罗拉', 8: '伽勒尔', 9: '帕底亚' };
+const GENS = {
+  1: { zh: '关都', en: 'Kanto' },
+  2: { zh: '城都', en: 'Johto' },
+  3: { zh: '丰缘', en: 'Hoenn' },
+  4: { zh: '神奥', en: 'Sinnoh' },
+  5: { zh: '合众', en: 'Unova' },
+  6: { zh: '卡洛斯', en: 'Kalos' },
+  7: { zh: '阿罗拉', en: 'Alola' },
+  8: { zh: '伽勒尔', en: 'Galar' },
+  9: { zh: '帕底亚', en: 'Paldea' },
+};
 // 世代色：取各世代代表作的版本色，保证九个色相互相可辨
 const GEN_COLORS = {
   1: '#c9453f', // 关都 · 红
@@ -40,20 +50,45 @@ const GEN_COLORS = {
   8: '#b04478', // 伽勒尔 · 品红
   9: '#6f53bd', // 帕底亚 · 紫罗兰
 };
-const STATS = { hp: '体力', attack: '攻击', defense: '防御', 'special-attack': '特攻', 'special-defense': '特防', speed: '速度' };
-const GROWTH = { slow: '慢', medium: '中等', fast: '快', 'medium-slow': '较慢', 'slow-then-very-fast': '先慢后快', 'fast-then-very-slow': '先快后慢' };
+const STATS = {
+  hp: { zh: '体力', en: 'HP' },
+  attack: { zh: '攻击', en: 'Attack' },
+  defense: { zh: '防御', en: 'Defense' },
+  'special-attack': { zh: '特攻', en: 'Sp. Atk' },
+  'special-defense': { zh: '特防', en: 'Sp. Def' },
+  speed: { zh: '速度', en: 'Speed' },
+};
+const GROWTH = {
+  slow: { zh: '慢', en: 'Slow' },
+  medium: { zh: '中等', en: 'Medium' },
+  fast: { zh: '快', en: 'Fast' },
+  'medium-slow': { zh: '较慢', en: 'Medium Slow' },
+  'slow-then-very-fast': { zh: '先慢后快', en: 'Erratic' },
+  'fast-then-very-slow': { zh: '先快后慢', en: 'Fluctuating' },
+};
 const COLOR = {
-  black: '黑色', blue: '蓝色', brown: '褐色', gray: '灰色', green: '绿色',
-  pink: '粉色', purple: '紫色', red: '红色', white: '白色', yellow: '黄色',
+  black: { zh: '黑色', en: 'Black' }, blue: { zh: '蓝色', en: 'Blue' }, brown: { zh: '褐色', en: 'Brown' },
+  gray: { zh: '灰色', en: 'Gray' }, green: { zh: '绿色', en: 'Green' }, pink: { zh: '粉色', en: 'Pink' },
+  purple: { zh: '紫色', en: 'Purple' }, red: { zh: '红色', en: 'Red' }, white: { zh: '白色', en: 'White' },
+  yellow: { zh: '黄色', en: 'Yellow' },
 };
 const EGG = {
-  monster: '怪兽', water1: '水中1', bug: '虫', flying: '飞行', field: '陆上', ground: '陆上',
-  fairy: '妖精', plant: '植物', grass: '植物', humanlike: '人形', water3: '水中3',
-  mineral: '矿物', amorphous: '不定形', water2: '水中2', ditto: '百变怪', dragon: '龙', undiscovered: '未发现',
+  monster: { zh: '怪兽', en: 'Monster' }, water1: { zh: '水中1', en: 'Water 1' },
+  bug: { zh: '虫', en: 'Bug' }, flying: { zh: '飞行', en: 'Flying' },
+  field: { zh: '陆上', en: 'Field' }, ground: { zh: '陆上', en: 'Field' },
+  fairy: { zh: '妖精', en: 'Fairy' }, plant: { zh: '植物', en: 'Grass' },
+  grass: { zh: '植物', en: 'Grass' }, humanlike: { zh: '人形', en: 'Human-Like' },
+  water3: { zh: '水中3', en: 'Water 3' }, mineral: { zh: '矿物', en: 'Mineral' },
+  amorphous: { zh: '不定形', en: 'Amorphous' }, water2: { zh: '水中2', en: 'Water 2' },
+  ditto: { zh: '百变怪', en: 'Ditto' }, dragon: { zh: '龙', en: 'Dragon' },
+  undiscovered: { zh: '未发现', en: 'Undiscovered' },
 };
 const HABITAT = {
-  cave: '洞窟', forest: '森林', grassland: '草原', mountain: '山地', rare: '稀有',
-  'rough-terrain': '崎岖地带', sea: '海洋', urban: '城市', 'waters-edge': '水边',
+  cave: { zh: '洞窟', en: 'Cave' }, forest: { zh: '森林', en: 'Forest' },
+  grassland: { zh: '草原', en: 'Grassland' }, mountain: { zh: '山地', en: 'Mountain' },
+  rare: { zh: '稀有', en: 'Rare' }, 'rough-terrain': { zh: '崎岖地带', en: 'Rough Terrain' },
+  sea: { zh: '海洋', en: 'Sea' }, urban: { zh: '城市', en: 'Urban' },
+  'waters-edge': { zh: '水边', en: "Water's Edge" },
 };
 
 const ITEM_ZH = {
@@ -78,6 +113,226 @@ const LOC_ZH = {
   'dusty-bowl': '沙尘洼地', 'vast-poni-canyon': '波尼大峡谷', 'mount-lanakila': '拉纳基拉山',
 };
 
+/* ---------- 国际化：界面文案字典（数据层的中英文已在 data/ 中） ---------- */
+const LANG_KEY = 'pokedex-lang';
+function readLang() {
+  try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'zh'; } catch { return 'zh'; }
+}
+let lang = readLang();
+
+const I18N = {
+  zh: {
+    docTitle: '宝可梦全国图鉴',
+    docDesc: '覆盖第一至第九世代共 1025 只宝可梦的交互式图鉴：属性、种族值、特性、属性相性、进化链与中文图鉴描述，以液态玻璃界面呈现。',
+    brandHome: '返回首页',
+    brandSub: '图鉴大全',
+    searchWide: '搜索名称、编号或属性…',
+    searchShort: '搜索…',
+    searchAria: '按名称、编号或属性搜索宝可梦',
+    themeToLight: '切换为浅色主题',
+    themeToDark: '切换为深色主题',
+    langLabel: 'EN',
+    langTitle: 'Switch to English',
+    randomTitle: '随机遇见一只',
+    random: '随机',
+    favTitle: '只看收藏',
+    fav: '收藏',
+    heroEyebrow: 'POKÉDEX · 宝可梦全国图鉴',
+    heroTitle: '遇见每一只<br><span class="ink-gradient">宝可梦</span>',
+    heroLede: '自关都至帕底亚，横跨九个世代。属性、种族值、特性与进化脉络，尽在本站之中。',
+    explore: '开始探索',
+    heroRandom: '随机一只',
+    heroOpenAria: '查看详情',
+    statPokemon: '收录宝可梦',
+    statTypes: '属性类别',
+    statGens: '世代',
+    filterTypes: '属性',
+    filterGens: '世代',
+    filterSort: '排序',
+    filterTypesAria: '按属性筛选',
+    filterGensAria: '按世代筛选',
+    sortId: '编号',
+    sortTotal: '种族值',
+    sortName: '名称',
+    sortDirLabel: (desc) => (desc ? '倒序' : '正序'),
+    sortDirAria: (desc) => `切换排序方向（当前${desc ? '倒序' : '正序'}）`,
+    sortDirTitle: (desc) => `当前${desc ? '倒序' : '正序'}，点击切换为${desc ? '正序' : '倒序'}`,
+    loadingResult: '正在载入图鉴…',
+    reset: '清除筛选',
+    emptyTitleDefault: '没有找到这只宝可梦',
+    emptyDescDefault: '换一个名称、属性，或清除当前筛选条件试试。',
+    emptyTitleNoFav: '还没有收藏',
+    emptyDescNoFav: '在卡片右上角点击心形，把喜欢的宝可梦收进来。',
+    emptyDescFavFiltered: '收藏中没有符合当前筛选的宝可梦，试试放宽条件。',
+    loaderText: '调取图鉴数据…',
+    footerCreditBefore: '数据来自 ',
+    footerCreditAfter: ' · 宝可梦名称、图像与音频版权归 Nintendo / Creatures Inc. / GAME FREAK inc. 所有',
+    footNoteBefore: '本站为非商业性质的资料整理与界面设计实验，与上述权利人无关联；项目源码以 MIT 许可托管于 ',
+    footNoteAfter: '，素材不在许可范围内。',
+    dataVersion: (day) => `数据版本 ${day}`,
+    toTop: '回到顶部',
+    closeDetail: '关闭详情',
+    cardFav: '收藏',
+    all: '全部',
+    typeChipTitle: (name) => `筛选${name}属性`,
+    errorLoad: '图鉴数据载入失败，请刷新页面重试。',
+    resultLine: ({ n, avg, active, favOnly }) => `${active ? '筛选结果' : '全国图鉴'} <b>${n}</b> 只${favOnly ? '收藏' : '宝可梦'} · 平均种族值 <b>${avg}</b>`,
+    resultEmpty: '没有匹配的宝可梦',
+    resultNoFav: '收藏夹还是空的',
+    cardAria: (p) => `${p.name}，${p.en}，编号 ${p.id}`,
+    flavorBadge: '图鉴',
+    flavorFallbackNote: (tag) => `${tag} · 暂无中文译文`,
+    baseStatsHead: 'Base Stats · 种族值',
+    totalHint: '总和',
+    profileHead: 'Profile · 基本信息',
+    genHint: (gen, name) => `第 ${gen} 世代${name ? ` · ${name}` : ''}`,
+    matchupsHead: 'Matchups · 属性相性',
+    matchupsHint: '受到攻击时',
+    abilitiesHead: 'Abilities · 特性',
+    evolutionHead: 'Evolution · 进化链',
+    evoHint: '点击切换',
+    noData: '暂无数据',
+    prev: '上一只',
+    next: '下一只',
+    copyLink: '复制链接',
+    copyLinkTitle: '复制这一只的链接',
+    hiddenAbility: '隐藏特性',
+    genderless: '无性别',
+    maleOnly: '仅雄性',
+    femaleOnly: '仅雌性',
+    infoHeight: '身高',
+    infoWeight: '体重',
+    infoCapture: '捕获率',
+    infoBaseExp: '基础经验',
+    infoGrowth: '成长速度',
+    infoGender: '性别比例',
+    infoEgg: '蛋组',
+    infoColor: '颜色',
+    infoHabitat: '栖息地',
+    unknown: '未知',
+    legendary: '传说',
+    mythical: '幻之宝可梦',
+    cryPlay: '播放叫声',
+    cryStop: '停止叫声',
+    toastCopied: '链接已复制',
+    mu4: '受到 4 倍伤害',
+    mu2: '受到 2 倍伤害',
+    muHalf: '受到 1/2 伤害',
+    muQuarter: '受到 1/4 伤害',
+    muZero: '完全免疫',
+  },
+  en: {
+    docTitle: 'Pokémon National Pokédex',
+    docDesc: 'An interactive Pokédex covering all 1025 Pokémon from Generations 1–9: types, base stats, abilities, type matchups, evolution chains and descriptions, presented in a liquid-glass interface.',
+    brandHome: 'Back to home',
+    brandSub: 'National Dex',
+    searchWide: 'Search name, number or type…',
+    searchShort: 'Search…',
+    searchAria: 'Search Pokémon by name, number or type',
+    themeToLight: 'Switch to light theme',
+    themeToDark: 'Switch to dark theme',
+    langLabel: '中文',
+    langTitle: '切换为中文',
+    randomTitle: 'Meet a random Pokémon',
+    random: 'Random',
+    favTitle: 'Show favorites only',
+    fav: 'Favorites',
+    heroEyebrow: 'POKÉDEX · POKÉMON NATIONAL DEX',
+    heroTitle: 'Meet every<br><span class="ink-gradient">Pokémon</span>',
+    heroLede: 'From Kanto to Paldea, across nine generations. Types, base stats, abilities and evolution paths — all in one place.',
+    explore: 'Start exploring',
+    heroRandom: 'Surprise me',
+    heroOpenAria: 'View details',
+    statPokemon: 'Pokémon',
+    statTypes: 'Types',
+    statGens: 'Generations',
+    filterTypes: 'Types',
+    filterGens: 'Generations',
+    filterSort: 'Sort',
+    filterTypesAria: 'Filter by type',
+    filterGensAria: 'Filter by generation',
+    sortId: 'No.',
+    sortTotal: 'Total',
+    sortName: 'Name',
+    sortDirLabel: (desc) => (desc ? 'Desc' : 'Asc'),
+    sortDirAria: (desc) => `Toggle sort direction (currently ${desc ? 'descending' : 'ascending'})`,
+    sortDirTitle: (desc) => `Currently ${desc ? 'descending' : 'ascending'}; click to switch to ${desc ? 'ascending' : 'descending'}`,
+    loadingResult: 'Loading Pokédex…',
+    reset: 'Clear filters',
+    emptyTitleDefault: 'No Pokémon found',
+    emptyDescDefault: 'Try a different name or type, or clear the current filters.',
+    emptyTitleNoFav: 'No favorites yet',
+    emptyDescNoFav: 'Click the heart on a card to save Pokémon here.',
+    emptyDescFavFiltered: 'No favorites match the current filters. Try broadening them.',
+    loaderText: 'Loading Pokédex data…',
+    footerCreditBefore: 'Data from ',
+    footerCreditAfter: ' · Pokémon names, images and audio © Nintendo / Creatures Inc. / GAME FREAK inc.',
+    footNoteBefore: 'This site is a non-commercial reference and interface design experiment, unaffiliated with the rights holders above; source code is licensed under MIT on ',
+    footNoteAfter: ' (assets are not covered). ',
+    dataVersion: (day) => `Data version ${day}`,
+    toTop: 'Back to top',
+    closeDetail: 'Close details',
+    cardFav: 'Favorite',
+    all: 'All',
+    typeChipTitle: (name) => `Filter by ${name} type`,
+    errorLoad: 'Failed to load Pokédex data. Please refresh and try again.',
+    resultLine: ({ n, avg, active, favOnly }) => `${active ? 'Filtered' : 'National Dex'}: <b>${n}</b> ${favOnly ? 'favorite' : 'Pokémon'} · Avg. base total <b>${avg}</b>`,
+    resultEmpty: 'No matching Pokémon',
+    resultNoFav: 'Your favorites list is empty',
+    cardAria: (p) => `${p.en}, ${p.name}, No. ${p.id}`,
+    flavorBadge: 'Dex',
+    flavorFallbackNote: (tag) => `${tag} · no translation available`,
+    baseStatsHead: 'Base Stats',
+    totalHint: 'Total',
+    profileHead: 'Profile',
+    genHint: (gen, name) => `Gen ${gen}${name ? ` · ${name}` : ''}`,
+    matchupsHead: 'Type Matchups',
+    matchupsHint: 'When attacked',
+    abilitiesHead: 'Abilities',
+    evolutionHead: 'Evolution',
+    evoHint: 'Click to switch',
+    noData: 'No data',
+    prev: 'Previous',
+    next: 'Next',
+    copyLink: 'Copy link',
+    copyLinkTitle: 'Copy the link to this Pokémon',
+    hiddenAbility: 'Hidden Ability',
+    genderless: 'Genderless',
+    maleOnly: 'Male only',
+    femaleOnly: 'Female only',
+    infoHeight: 'Height',
+    infoWeight: 'Weight',
+    infoCapture: 'Capture rate',
+    infoBaseExp: 'Base EXP',
+    infoGrowth: 'Growth rate',
+    infoGender: 'Gender ratio',
+    infoEgg: 'Egg groups',
+    infoColor: 'Color',
+    infoHabitat: 'Habitat',
+    unknown: 'Unknown',
+    legendary: 'Legendary',
+    mythical: 'Mythical',
+    cryPlay: 'Play cry',
+    cryStop: 'Stop cry',
+    toastCopied: 'Link copied',
+    mu4: 'Takes 4× damage',
+    mu2: 'Takes 2× damage',
+    muHalf: 'Takes 1/2× damage',
+    muQuarter: 'Takes 1/4× damage',
+    muZero: 'Immune (0× damage)',
+  },
+};
+
+const t = (key) => {
+  const v = I18N[lang]?.[key] ?? I18N.zh[key];
+  return typeof v === 'function' ? v() : v ?? key;
+};
+const tx = (key, ...args) => {
+  const v = I18N[lang]?.[key] ?? I18N.zh[key];
+  return typeof v === 'function' ? v(...args) : v ?? key;
+};
+const humanize = (s) => String(s || '').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+
 /* 攻击属性 → 防守属性倍率（第六世代起，18 属性） */
 const MATCHUP = {
   normal:   { rock: .5, ghost: 0, steel: .5 },
@@ -100,38 +355,57 @@ const MATCHUP = {
   fairy:    { fire: .5, fighting: 2, poison: .5, dragon: 2, dark: 2, steel: .5 },
 };
 const MU_GROUPS = [
-  [4, '4×', '受到 4 倍伤害'],
-  [2, '2×', '受到 2 倍伤害'],
-  [.5, '1/2×', '受到 1/2 伤害'],
-  [.25, '1/4×', '受到 1/4 伤害'],
-  [0, '0×', '完全免疫'],
+  [4, '4×', 'mu4'],
+  [2, '2×', 'mu2'],
+  [.5, '1/2×', 'muHalf'],
+  [.25, '1/4×', 'muQuarter'],
+  [0, '0×', 'muZero'],
 ];
 
 function formatCond(d) {
   if (!d) return null;
+  const en = lang === 'en';
   const bits = [];
+  const itemName = (n) => (en ? humanize(n) : ITEM_ZH[n] || n.replace(/-/g, ' '));
+  const moveName = (n) => (en ? humanize(n) : MOVE_ZH[n] || n.replace(/-/g, ' '));
+  const locName = (n) => (en ? humanize(n) : LOC_ZH[n] || n.replace(/-/g, ' '));
+  const speciesName = (slug) => {
+    const sp = state.bySlug.get(slug);
+    return sp ? (en ? sp.en : sp.name) : humanize(slug);
+  };
   if (d.min_level) bits.push(`Lv.${d.min_level}`);
-  if (d.item) bits.push(`使用${ITEM_ZH[d.item.name] || d.item.name.replace(/-/g, ' ')}`);
-  if (d.trigger?.name === 'trade') bits.push(d.trade_species ? `与${d.trade_species.name}交换` : '通信交换');
-  if (d.held_item) bits.push(`携带${ITEM_ZH[d.held_item.name] || d.held_item.name.replace(/-/g, ' ')}`);
-  if (d.known_move) bits.push(`学会${MOVE_ZH[d.known_move.name] || d.known_move.name.replace(/-/g, ' ')}`);
-  if (d.known_move_type) bits.push(`学会${typeName(d.known_move_type.name)}属性招式`);
-  if (d.location) bits.push(`在${LOC_ZH[d.location.name] || d.location.name.replace(/-/g, ' ')}`);
-  if (d.min_happiness) bits.push(`亲密度 ${d.min_happiness}`);
-  if (d.min_affection) bits.push(`友好度 ${d.min_affection}`);
-  if (d.min_beauty) bits.push(`美丽度 ${d.min_beauty}`);
-  if (d.time_of_day) bits.push(d.time_of_day === 'day' ? '白天' : d.time_of_day === 'night' ? '夜晚' : d.time_of_day);
-  if (d.rain || d.needs_overworld_rain) bits.push('下雨时');
-  if (d.upside_down || d.turn_upside_down) bits.push('倒置主机');
-  if (d.gender === 1) bits.push('雌性');
-  if (d.gender === 2) bits.push('雄性');
-  if (d.relative_physical_stats === 1) bits.push('攻击 > 防御');
-  if (d.relative_physical_stats === 0) bits.push('攻击 = 防御');
-  if (d.relative_physical_stats === -1) bits.push('攻击 < 防御');
-  if (d.party_species) bits.push(`队伍中有${d.party_species.name}`);
-  if (d.party_type) bits.push(`队伍有${typeName(d.party_type.name)}属性`);
-  if (d.min_steps) bits.push(`走 ${d.min_steps} 步`);
-  if (d.min_damage_taken) bits.push(`承受 ${d.min_damage_taken} 伤害`);
+  if (d.item) bits.push(en ? `Use ${itemName(d.item.name)}` : `使用${itemName(d.item.name)}`);
+  if (d.trigger?.name === 'trade') {
+    const partner = d.trade_species ? speciesName(d.trade_species.name) : null;
+    bits.push(partner
+      ? (en ? `Trade with ${partner}` : `与${partner}交换`)
+      : (en ? 'Trade' : '通信交换'));
+  }
+  if (d.held_item) bits.push(en ? `Hold ${itemName(d.held_item.name)}` : `携带${itemName(d.held_item.name)}`);
+  if (d.known_move) bits.push(en ? `Know ${moveName(d.known_move.name)}` : `学会${moveName(d.known_move.name)}`);
+  if (d.known_move_type) bits.push(en ? `Know a ${typeName(d.known_move_type.name)}-type move` : `学会${typeName(d.known_move_type.name)}属性招式`);
+  if (d.location) bits.push(en ? `At ${locName(d.location.name)}` : `在${locName(d.location.name)}`);
+  if (d.min_happiness) bits.push(en ? `Friendship ${d.min_happiness}` : `亲密度 ${d.min_happiness}`);
+  if (d.min_affection) bits.push(en ? `Affection ${d.min_affection}` : `友好度 ${d.min_affection}`);
+  if (d.min_beauty) bits.push(en ? `Beauty ${d.min_beauty}` : `美丽度 ${d.min_beauty}`);
+  if (d.time_of_day) {
+    const tdd = d.time_of_day;
+    bits.push(en ? (tdd === 'day' ? 'Daytime' : tdd === 'night' ? 'Nighttime' : tdd) : (tdd === 'day' ? '白天' : tdd === 'night' ? '夜晚' : tdd));
+  }
+  if (d.rain || d.needs_overworld_rain) bits.push(en ? 'While raining' : '下雨时');
+  if (d.upside_down || d.turn_upside_down) bits.push(en ? 'Upside-down console' : '倒置主机');
+  if (d.gender === 1) bits.push(en ? 'Female' : '雌性');
+  if (d.gender === 2) bits.push(en ? 'Male' : '雄性');
+  if (d.relative_physical_stats === 1) bits.push(en ? 'Attack > Defense' : '攻击 > 防御');
+  if (d.relative_physical_stats === 0) bits.push(en ? 'Attack = Defense' : '攻击 = 防御');
+  if (d.relative_physical_stats === -1) bits.push(en ? 'Attack < Defense' : '攻击 < 防御');
+  if (d.party_species) {
+    const mate = speciesName(d.party_species.name);
+    bits.push(en ? `With ${mate} in the party` : `队伍中有${mate}`);
+  }
+  if (d.party_type) bits.push(en ? `With a ${typeName(d.party_type.name)}-type in the party` : `队伍有${typeName(d.party_type.name)}属性`);
+  if (d.min_steps) bits.push(en ? `Walk ${d.min_steps} steps` : `走 ${d.min_steps} 步`);
+  if (d.min_damage_taken) bits.push(en ? `Take ${d.min_damage_taken} damage` : `承受 ${d.min_damage_taken} 伤害`);
   return bits.join(' · ') || null;
 }
 
@@ -140,13 +414,15 @@ const MAX_ID = 1025;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const typeName = (t) => TYPES[t]?.zh ?? t;
+const typeName = (t) => TYPES[t]?.[lang] ?? t;
 const typeColor = (t) => TYPES[t]?.c ?? '#8FA0BF';
+const genName = (g) => GENS[g]?.[lang] ?? '';
 const pad = (n) => String(n).padStart(3, '0');
 
 const state = {
   all: [],
   byId: new Map(),
+  bySlug: new Map(),
   view: [],
   types: new Set(),
   gens: new Set(),
@@ -157,6 +433,9 @@ const state = {
   favs: readFavs(),
   rendered: 0,
   detailId: null,
+  detailP: null,
+  heroId: 25,
+  dataDay: '',
 };
 
 // 各排序字段的自然方向：编号正序、种族值倒序（强到弱）、名称正序
@@ -168,9 +447,9 @@ function updateDirBtn() {
   const desc = state.dir < 0;
   btn.classList.toggle('is-desc', desc);
   const text = btn.querySelector('.dir-text');
-  if (text) text.textContent = desc ? '倒序' : '正序';
-  btn.setAttribute('aria-label', `切换排序方向（当前${desc ? '倒序' : '正序'}）`);
-  btn.title = `当前${desc ? '倒序' : '正序'}，点击切换为${desc ? '正序' : '倒序'}`;
+  if (text) text.textContent = tx('sortDirLabel', desc);
+  btn.setAttribute('aria-label', tx('sortDirAria', desc));
+  btn.title = tx('sortDirTitle', desc);
 }
 
 function readFavs() {
@@ -215,8 +494,9 @@ function applyTheme(theme, persist) {
   document.documentElement.dataset.theme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', theme === 'dark' ? '#070a11' : '#eef1f8');
-  el.themeBtn.setAttribute('aria-label', theme === 'dark' ? '切换为浅色主题' : '切换为深色主题');
-  el.themeBtn.setAttribute('title', theme === 'dark' ? '切换为浅色主题' : '切换为深色主题');
+  const label = theme === 'dark' ? t('themeToLight') : t('themeToDark');
+  el.themeBtn.setAttribute('aria-label', label);
+  el.themeBtn.setAttribute('title', label);
   if (persist) {
     try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
   }
@@ -257,12 +537,13 @@ async function boot() {
     console.error(err);
     el.grid.innerHTML = '';
     el.loader.hidden = true;
-    el.resultText.textContent = '图鉴数据载入失败，请刷新页面重试。';
+    el.resultText.textContent = t('errorLoad');
     return;
   }
 
   state.all = list;
   state.byId = new Map(list.map((p) => [p.id, p]));
+  state.bySlug = new Map(list.map((p) => [p.slug, p]));
   $$('[data-count]')[0].dataset.count = String(list.length);
 
   buildFilters();
@@ -302,21 +583,26 @@ function loadMeta() {
     .then((m) => {
       if (!m?.generatedAt) return;
       const d = new Date(m.generatedAt);
-      const day = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
-      $('#dataMeta').textContent = `数据版本 ${day}`;
+      state.dataDay = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+      renderDataMeta();
     })
     .catch(() => {});
 }
 
+function renderDataMeta() {
+  const node = $('#dataMeta');
+  if (node && state.dataDay) node.textContent = tx('dataVersion', state.dataDay);
+}
+
 /* ---------- 筛选器 ---------- */
 function buildFilters() {
-  fillChips(el.typeRow, 'type', Object.entries(TYPES).map(([k, v]) => [k, v.zh, v.c]));
-  fillChips(el.genRow, 'gen', Object.entries(GENS).map(([k, v]) => [k, `${k} · ${v}`, GEN_COLORS[k]]));
+  fillChips(el.typeRow, 'type', Object.entries(TYPES).map(([k, v]) => [k, v[lang], v.c]));
+  fillChips(el.genRow, 'gen', Object.entries(GENS).map(([k, v]) => [k, `${k} · ${v[lang]}`, GEN_COLORS[k]]));
 }
 
 function fillChips(row, key, items) {
   row.innerHTML =
-    `<button class="chip active" data-${key}="__all" style="--tc:#8F948C">全部</button>` +
+    `<button class="chip active" data-${key}="__all" style="--tc:#8F948C">${t('all')}</button>` +
     items.map(([k, label, color]) => `<button class="chip" data-${key}="${k}" style="--tc:${color || '#8F948C'}">${label}</button>`).join('');
 }
 
@@ -361,7 +647,10 @@ function applyFilters({ keepScroll = false, forceScroll = false } = {}) {
           p.name.toLowerCase().includes(q) ||
           p.en.toLowerCase().includes(q) ||
           p.slug.includes(q) ||
-          p.types.some((t) => typeName(t).includes(q)) ||
+          p.types.some((t) => {
+            const info = TYPES[t];
+            return info ? info.zh.includes(q) || info.en.toLowerCase().includes(q) || typeName(t).toLowerCase().includes(q) : false;
+          }) ||
           (qNum && p.id === Number(qNum[1]));
         if (!hit) return false;
       }
@@ -370,7 +659,10 @@ function applyFilters({ keepScroll = false, forceScroll = false } = {}) {
     .sort((a, b) => {
       const d = state.dir;
       if (state.sort === 'total') return (a.total - b.total) * d || a.id - b.id;
-      if (state.sort === 'name') return (a.name.localeCompare(b.name, 'zh-CN') * d) || a.id - b.id;
+      if (state.sort === 'name') {
+        if (lang === 'en') return (a.en.localeCompare(b.en, 'en') * d) || a.id - b.id;
+        return (a.name.localeCompare(b.name, 'zh-CN') * d) || a.id - b.id;
+      }
       return (a.id - b.id) * d;
     });
 
@@ -396,25 +688,29 @@ function renderBatch() {
     node.style.setProperty('--tc', typeColor(p.types[0]));
     node.dataset.id = p.id;
     node.style.animationDelay = `${Math.min(i, 16) * 20}ms`;
-    node.setAttribute('aria-label', `${p.name}，${p.en}，编号 ${p.id}`);
+    node.setAttribute('aria-label', tx('cardAria', p));
+
+    const primary = lang === 'en' ? p.en : p.name;
+    const secondary = lang === 'en' ? p.name : p.en;
 
     node.querySelector('.dex-no').textContent = '#' + pad(p.id);
 
     const img = node.querySelector('img');
     img.src = art(p.id, 't');
-    img.alt = p.name;
+    img.alt = primary;
     img.addEventListener('error', () => {
       img.remove();
       node.querySelector('.card-visual').classList.add('no-img');
     }, { once: true });
 
-    node.querySelector('.card-name').textContent = p.name;
-    node.querySelector('.card-en').textContent = p.en;
+    node.querySelector('.card-name').textContent = primary;
+    node.querySelector('.card-en').textContent = secondary;
     node.querySelector('.type-chips').innerHTML = p.types
-      .map((t) => `<button type="button" class="type-chip type-chip--action" data-type="${t}" style="--tc:${typeColor(t)}" title="筛选${typeName(t)}属性">${typeName(t)}</button>`)
+      .map((t) => `<button type="button" class="type-chip type-chip--action" data-type="${t}" style="--tc:${typeColor(t)}" title="${tx('typeChipTitle', typeName(t))}">${typeName(t)}</button>`)
       .join('');
 
     const fav = node.querySelector('.fav-toggle');
+    fav.setAttribute('aria-label', t('cardFav'));
     if (state.favs.has(p.id)) fav.classList.add('on');
     fav.addEventListener('click', (ev) => {
       ev.stopPropagation();
@@ -436,21 +732,21 @@ function updateResult() {
   const avg = n ? Math.round(state.view.reduce((sum, p) => sum + p.total, 0) / n) : 0;
 
   el.resultText.innerHTML = n
-    ? `${active ? '筛选结果' : '全国图鉴'} <b>${n}</b> 只${state.favOnly ? '收藏' : '宝可梦'} · 平均种族值 <b>${avg}</b>`
+    ? tx('resultLine', { n, avg, active, favOnly: state.favOnly })
     : noFav
-      ? '收藏夹还是空的'
-      : '没有匹配的宝可梦';
+      ? t('resultNoFav')
+      : t('resultEmpty');
   el.resetBtn.hidden = !active;
   el.empty.hidden = n > 0;
   el.sentinel.style.display = n > 0 ? '' : 'none';
   if (n === 0) {
     el.loader.hidden = true;
-    el.emptyTitle.textContent = noFav ? '还没有收藏' : '没有找到这只宝可梦';
+    el.emptyTitle.textContent = noFav ? t('emptyTitleNoFav') : t('emptyTitleDefault');
     el.emptyDesc.textContent = noFav
-      ? '在卡片右上角点击心形，把喜欢的宝可梦收进来。'
+      ? t('emptyDescNoFav')
       : state.favOnly
-        ? '收藏中没有符合当前筛选的宝可梦，试试放宽条件。'
-        : '换一个名称、属性，或清除当前筛选条件试试。';
+        ? t('emptyDescFavFiltered')
+        : t('emptyDescDefault');
   }
 }
 
@@ -502,16 +798,18 @@ function boost() {
 function setHero(id) {
   const p = state.byId.get(id);
   if (!p) return;
+  state.heroId = id;
   const tc = typeColor(p.types[0]);
   el.heroPanel.style.setProperty('--tc', tc);
   $('#heroNo').textContent = '#' + pad(p.id);
-  $('#heroName').textContent = p.name;
-  $('#heroEn').textContent = p.en;
+  const primary = lang === 'en' ? p.en : p.name;
+  $('#heroName').textContent = primary;
+  $('#heroEn').textContent = lang === 'en' ? p.name : p.en;
   const img = $('#heroImg');
   img.src = art(p.id, 'f');
-  img.alt = p.name;
+  img.alt = primary;
   $('#heroTypes').innerHTML = p.types
-    .map((t) => `<button type="button" class="type-chip type-chip--action" data-type="${t}" style="--tc:${typeColor(t)}" title="筛选${typeName(t)}属性">${typeName(t)}</button>`)
+    .map((t) => `<button type="button" class="type-chip type-chip--action" data-type="${t}" style="--tc:${typeColor(t)}" title="${tx('typeChipTitle', typeName(t))}">${typeName(t)}</button>`)
     .join('');
   el.heroPanel.dataset.id = p.id;
 }
@@ -563,6 +861,7 @@ async function openDetail(id, push = true) {
   }
 
   state.detailId = id;
+  state.detailP = p;
   const tc = typeColor(p.types[0]);
   document.body.style.setProperty('--tone', tc);
   el.drawer.style.setProperty('--tc', tc);
@@ -604,6 +903,7 @@ function closeDetail() {
   el.scrim.classList.remove('show');
   document.body.style.overflow = '';
   state.detailId = null;
+  state.detailP = null;
   reqToken++;
   closeTimer = setTimeout(() => {
     el.drawer.hidden = true;
@@ -646,8 +946,8 @@ function stopCry() {
   if (cryBtn) {
     cryBtn.classList.remove('is-playing');
     cryBtn.setAttribute('aria-pressed', 'false');
-    cryBtn.setAttribute('aria-label', '播放叫声');
-    cryBtn.setAttribute('title', '播放叫声');
+    cryBtn.setAttribute('aria-label', t('cryPlay'));
+    cryBtn.setAttribute('title', t('cryPlay'));
     cryBtn = null;
   }
 }
@@ -665,7 +965,7 @@ function toggleCry(id, btn) {
   cryAudio.src = `assets/cries/${id}.m4a`;
   btn.classList.add('is-playing');
   btn.setAttribute('aria-pressed', 'true');
-  btn.setAttribute('aria-label', '停止叫声');
+  btn.setAttribute('aria-label', t('cryStop'));
   btn.removeAttribute('title');
   const pending = cryAudio.play();
   if (pending && typeof pending.catch === 'function') {
@@ -674,7 +974,7 @@ function toggleCry(id, btn) {
 }
 
 function cryButton(id) {
-  return `<button class="cry-btn" type="button" data-cry="${id}" aria-label="播放叫声" aria-pressed="false" title="播放叫声">
+  return `<button class="cry-btn" type="button" data-cry="${id}" aria-label="${t('cryPlay')}" aria-pressed="false" title="${t('cryPlay')}">
       <svg viewBox="0 0 24 24" class="ico cry-play" aria-hidden="true"><path d="M4 9.5h3.2L11.4 6v12L7.2 14.5H4z"/><path d="M15.4 9.3a4 4 0 0 1 0 5.4"/><path d="M18 6.7a7.6 7.6 0 0 1 0 10.6"/></svg>
       <svg viewBox="0 0 24 24" class="ico cry-stop" aria-hidden="true"><rect x="7.5" y="7.5" width="9" height="9" rx="2.2"/></svg>
     </button>`;
@@ -695,7 +995,7 @@ function detailHtml(p) {
 
   const statsHtml = p.stats.map((s) => `
     <div class="stat-row">
-      <span class="k">${STATS[s.k] || s.k}</span>
+      <span class="k">${STATS[s.k]?.[lang] || s.k}</span>
       <span class="bar"><i data-w="${Math.min(100, (s.v / maxStat) * 100).toFixed(1)}"></i></span>
       <span class="v">${s.v}</span>
     </div>`).join('');
@@ -704,117 +1004,119 @@ function detailHtml(p) {
   const female = (p.genderRate / 8 * 100);
   const fmt = (v) => (Number.isInteger(v) ? v : v.toFixed(1));
   const gender = p.genderRate === -1
-    ? '无性别'
+    ? t('genderless')
     : p.genderRate === 0
-      ? '仅雄性'
+      ? t('maleOnly')
       : p.genderRate === 8
-        ? '仅雌性'
+        ? t('femaleOnly')
         : `${fmt(male)}%${sexIco('m')}<span class="g-sep">/</span>${fmt(female)}%${sexIco('f')}`;
 
   const info = [
-    ['身高', `${(p.height / 10).toFixed(1)}<small>m</small>`],
-    ['体重', `${(p.weight / 10).toFixed(1)}<small>kg</small>`],
-    ['捕获率', `${p.captureRate}<small>/255</small>`],
-    ['基础经验', `${p.baseExp ?? '—'}`],
-    ['成长速度', GROWTH[p.growthRate] || p.growthRate || '—'],
-    ['性别比例', gender, 'is-gender'],
-    ['蛋组', p.eggGroups.map((g) => EGG[g] || g).join(' / ') || '—'],
-    ['颜色', COLOR[p.color] || '—'],
-    p.habitat ? ['栖息地', HABITAT[p.habitat] || '未知'] : null,
+    [t('infoHeight'), `${(p.height / 10).toFixed(1)}<small>m</small>`],
+    [t('infoWeight'), `${(p.weight / 10).toFixed(1)}<small>kg</small>`],
+    [t('infoCapture'), `${p.captureRate}<small>/255</small>`],
+    [t('infoBaseExp'), `${p.baseExp ?? '—'}`],
+    [t('infoGrowth'), GROWTH[p.growthRate]?.[lang] || p.growthRate || '—'],
+    [t('infoGender'), gender, 'is-gender'],
+    [t('infoEgg'), p.eggGroups.map((g) => EGG[g]?.[lang] || g).join(' / ') || '—'],
+    [t('infoColor'), COLOR[p.color]?.[lang] || '—'],
+    p.habitat ? [t('infoHabitat'), HABITAT[p.habitat]?.[lang] || t('unknown')] : null,
   ].filter(Boolean).map(([k, v, cls]) => `<div class="info-cell"><span class="k">${k}</span><span class="v${cls ? ` ${cls}` : ''}">${v}</span></div>`).join('');
 
   const abilities = p.abilities.map((a, i) => `
     <div class="ability">
       <span class="num">0${i + 1}</span>
-      <span class="name">${a.name}</span>
-      ${a.hidden ? '<span class="tag">隐藏特性</span>' : ''}
+      <span class="name">${lang === 'en' ? humanize(a.slug) : a.name}</span>
+      ${a.hidden ? `<span class="tag">${t('hiddenAbility')}</span>` : ''}
       <span class="slug">${a.slug}</span>
     </div>`).join('');
 
-  const flavor = p.flavorZh
-    ? { text: p.flavorZh, lang: null }
-    : p.flavorEn
-      ? { text: p.flavorEn, lang: 'EN' }
-      : null;
+  const flavor = lang === 'zh'
+    ? (p.flavorZh ? { text: p.flavorZh, lang: null } : p.flavorEn ? { text: p.flavorEn, lang: 'EN' } : null)
+    : (p.flavorEn ? { text: p.flavorEn, lang: null } : p.flavorZh ? { text: p.flavorZh, lang: 'ZH' } : null);
 
   const mu = matchups(p.types);
   const muHtml = MU_GROUPS
     .filter(([m]) => mu.has(m))
-    .map(([m, label, note]) => {
+    .map(([m, label, noteKey]) => {
       const tone = m >= 2 ? 'weak' : m === 0 ? 'none' : 'safe';
       const chips = mu.get(m)
-        .map((t) => `<button type="button" class="type-chip type-chip--action" data-type="${t}" style="--tc:${typeColor(t)}" title="筛选${typeName(t)}属性">${typeName(t)}</button>`)
+        .map((ty) => `<button type="button" class="type-chip type-chip--action" data-type="${ty}" style="--tc:${typeColor(ty)}" title="${tx('typeChipTitle', typeName(ty))}">${typeName(ty)}</button>`)
         .join('');
-      return `<div class="mu-row"><span class="mu-label is-${tone}" title="${note}">${label}</span><div class="mu-chips">${chips}</div></div>`;
+      return `<div class="mu-row"><span class="mu-label is-${tone}" title="${t(noteKey)}">${label}</span><div class="mu-chips">${chips}</div></div>`;
     }).join('');
+
+  const primaryName = lang === 'en' ? p.nameEn : p.name;
+  const secondaryName = lang === 'en' ? p.name : p.nameEn;
+  const genus = lang === 'en' ? (p.genusEn || p.genusZh) : (p.genusZh || p.genusEn);
 
   return `
   <div class="detail-hero" style="--tc:${tc}">
     <div class="detail-no">NATIONAL DEX · #${pad(p.id)}</div>
     <div class="detail-visual">
       <span class="detail-watermark">${pad(p.id)}</span>
-      <img src="${art(p.id, 'f')}" alt="${p.name}">
+      <img src="${art(p.id, 'f')}" alt="${primaryName}">
     </div>
   </div>
 
   <div class="detail-title" style="--tc:${tc}">
     <div class="detail-name">
-      <h2 id="dName">${p.name}</h2>
+      <h2 id="dName">${primaryName}</h2>
       ${cryButton(p.id)}
     </div>
     <div class="detail-sub">
-      <span class="detail-en">${p.nameEn}</span>
+      <span class="detail-en">${secondaryName}</span>
       <span class="detail-sep"></span>
       <span class="detail-ja">${p.nameJa || ''}</span>
-      ${p.genusZh || p.genusEn ? `<span class="detail-genus">${p.genusZh || p.genusEn}</span>` : ''}
-      ${p.legendary ? '<span class="detail-genus">传说</span>' : ''}
-      ${p.mythical ? '<span class="detail-genus">幻之宝可梦</span>' : ''}
+      ${genus ? `<span class="detail-genus">${genus}</span>` : ''}
+      ${p.legendary ? `<span class="detail-genus">${t('legendary')}</span>` : ''}
+      ${p.mythical ? `<span class="detail-genus">${t('mythical')}</span>` : ''}
     </div>
     <div class="detail-types">
-      ${p.types.map((t) => `<button class="type-chip type-chip--action" data-type="${t}" style="--tc:${typeColor(t)}" title="筛选${typeName(t)}属性">${typeName(t)}</button>`).join('')}
+      ${p.types.map((t) => `<button class="type-chip type-chip--action" data-type="${t}" style="--tc:${typeColor(t)}" title="${tx('typeChipTitle', typeName(t))}">${typeName(t)}</button>`).join('')}
     </div>
   </div>
 
-  ${flavor ? `<p class="flavor${flavor.lang ? ' is-en' : ''}" style="--tc:${tc}"><span class="flavor-badge">图鉴</span>${flavor.text}${flavor.lang ? '<span class="flavor-lang">EN · 暂无中文译文</span>' : ''}</p>` : ''}
+  ${flavor ? `<p class="flavor${flavor.lang ? ' is-en' : ''}" style="--tc:${tc}"><span class="flavor-badge">${t('flavorBadge')}</span>${flavor.text}${flavor.lang ? `<span class="flavor-lang">${tx('flavorFallbackNote', flavor.lang)}</span>` : ''}</p>` : ''}
 
   <section class="detail-section">
     <div class="section-head">
-      <h3>Base Stats · 种族值</h3>
-      <span class="hint">总和 <b>${p.total}</b></span>
+      <h3>${t('baseStatsHead')}</h3>
+      <span class="hint">${t('totalHint')} <b>${p.total}</b></span>
     </div>
     <div class="stat-rows">${statsHtml}</div>
   </section>
 
   <section class="detail-section">
-    <div class="section-head"><h3>Profile · 基本信息</h3><span class="hint">第 ${p.gen} 世代${GENS[p.gen] ? ` · ${GENS[p.gen]}` : ''}</span></div>
+    <div class="section-head"><h3>${t('profileHead')}</h3><span class="hint">${tx('genHint', p.gen, genName(p.gen))}</span></div>
     <div class="info-grid">${info}</div>
   </section>
 
   <section class="detail-section">
-    <div class="section-head"><h3>Matchups · 属性相性</h3><span class="hint">受到攻击时</span></div>
+    <div class="section-head"><h3>${t('matchupsHead')}</h3><span class="hint">${t('matchupsHint')}</span></div>
     <div class="matchup">${muHtml}</div>
   </section>
 
   <section class="detail-section">
-    <div class="section-head"><h3>Abilities · 特性</h3></div>
-    <div class="ability-list">${abilities || '<p class="hint">暂无数据</p>'}</div>
+    <div class="section-head"><h3>${t('abilitiesHead')}</h3></div>
+    <div class="ability-list">${abilities || `<p class="hint">${t('noData')}</p>`}</div>
   </section>
 
   ${evo ? `
   <section class="detail-section">
-    <div class="section-head"><h3>Evolution · 进化链</h3><span class="hint">点击切换</span></div>
+    <div class="section-head"><h3>${t('evolutionHead')}</h3><span class="hint">${t('evoHint')}</span></div>
     <div class="evo-track">${evoTree(evo, p.id)}</div>
   </section>` : ''}
 
   <div class="detail-nav">
     <button class="nav-btn" data-step="-1" ${p.id <= 1 ? 'disabled' : ''}>
-      <svg viewBox="0 0 24 24" class="ico"><path d="M15 6l-6 6 6 6"/></svg> 上一只
+      <svg viewBox="0 0 24 24" class="ico"><path d="M15 6l-6 6 6 6"/></svg> ${t('prev')}
     </button>
-    <button class="nav-btn" data-copy title="复制这一只的链接">
-      <svg viewBox="0 0 24 24" class="ico"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg> 复制链接
+    <button class="nav-btn" data-copy title="${t('copyLinkTitle')}">
+      <svg viewBox="0 0 24 24" class="ico"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg> ${t('copyLink')}
     </button>
     <button class="nav-btn" data-step="1" ${p.id >= MAX_ID ? 'disabled' : ''}>
-      下一只 <svg viewBox="0 0 24 24" class="ico"><path d="M9 6l6 6-6 6"/></svg>
+      ${t('next')} <svg viewBox="0 0 24 24" class="ico"><path d="M9 6l6 6-6 6"/></svg>
     </button>
   </div>`;
 }
@@ -829,9 +1131,10 @@ function evoArrow(cond) {
 function evoNode(n, currentId) {
   const sp = state.byId.get(n.id);
   const tc = sp ? typeColor(sp.types[0]) : '#8FA0BF';
+  const label = lang === 'en' ? (sp?.en || humanize(n.name)) : (sp?.name || n.zh || n.name);
   return `<button class="evo-node ${n.id === currentId ? 'current' : ''}" data-goto="${n.id}" style="--tc:${tc}">
-    <img src="${art(n.id, 't')}" alt="${n.zh || n.name}" loading="lazy">
-    <span>${n.zh || n.name}</span>
+    <img src="${art(n.id, 't')}" alt="${label}" loading="lazy">
+    <span>${label}</span>
   </button>`;
 }
 
@@ -871,7 +1174,7 @@ async function copyLink() {
     try { document.execCommand('copy'); } catch {}
     ta.remove();
   }
-  toast('链接已复制');
+  toast(t('toastCopied'));
 }
 
 function filterByType(t) {
@@ -939,7 +1242,8 @@ updateDirBtn();
 /* 窄屏下搜索框仅剩图标宽度，占位文案退化为短提示，避免被截断 */
 const qPlaceholderMQ = window.matchMedia('(max-width: 520px)');
 function syncPlaceholder() {
-  el.q.placeholder = qPlaceholderMQ.matches ? '搜索…' : '搜索名称、编号或属性…';
+  el.q.placeholder = qPlaceholderMQ.matches ? t('searchShort') : t('searchWide');
+  el.q.setAttribute('aria-label', t('searchAria'));
 }
 syncPlaceholder();
 qPlaceholderMQ.addEventListener('change', syncPlaceholder);
@@ -1168,5 +1472,70 @@ function initHash() {
   setTimeout(open, 300);
 }
 
+/* ---------- 语言切换 ---------- */
+function applyStaticI18n() {
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+  document.title = t('docTitle');
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.setAttribute('content', t('docDesc'));
+  $$('[data-i18n]').forEach((node) => { node.textContent = t(node.dataset.i18n); });
+  $$('[data-i18n-html]').forEach((node) => { node.innerHTML = t(node.dataset.i18nHtml); });
+  $$('[data-i18n-attr]').forEach((node) => {
+    node.dataset.i18nAttr.split(';').forEach((pair) => {
+      const idx = pair.indexOf(':');
+      if (idx < 0) return;
+      const attr = pair.slice(0, idx).trim();
+      const key = pair.slice(idx + 1).trim();
+      if (attr && key) node.setAttribute(attr, t(key));
+    });
+  });
+}
+
+function applyLangButton() {
+  const btn = $('#langBtn');
+  if (!btn) return;
+  const label = btn.querySelector('.lang-label');
+  if (label) label.textContent = t('langLabel');
+  btn.title = t('langTitle');
+  btn.setAttribute('aria-label', t('langTitle'));
+}
+
+function applyLanguage() {
+  applyStaticI18n();
+  applyLangButton();
+  syncPlaceholder();
+  const curTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  applyTheme(curTheme, false);
+  updateDirBtn();
+  renderDataMeta();
+  if (state.all.length) {
+    buildFilters();
+    syncChips();
+    if (state.detailId && state.detailP) {
+      stopCry();
+      el.drawerScroll.innerHTML = detailHtml(state.detailP);
+      requestAnimationFrame(() => {
+        $$('.bar i', el.drawerScroll).forEach((bar) => { bar.style.width = bar.dataset.w + '%'; });
+      });
+    }
+    setHero(state.heroId);
+    applyFilters({ keepScroll: true });
+  } else {
+    el.resultText.textContent = t('loadingResult');
+  }
+}
+
+function initLang() {
+  applyLangButton();
+  const btn = $('#langBtn');
+  btn?.addEventListener('click', () => {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    try { localStorage.setItem(LANG_KEY, lang); } catch {}
+    applyLanguage();
+  });
+}
+
 initTheme();
+applyStaticI18n();
+initLang();
 boot();

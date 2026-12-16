@@ -9,13 +9,15 @@
 <meta name="theme-color" content="#070a11">
 <link rel="preload" as="image" href="assets/img/f/25.avif" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%2310131a' stroke-width='2.5'/%3E%3Cpath d='M2 16h28' stroke='%2310131a' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff' stroke='%2310131a' stroke-width='2.5'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=62">
+<link rel="stylesheet" href="assets/styles.css?v=63">
 <script>
-  /* 在首次绘制前恢复主题，避免闪烁 */
+  /* 在首次绘制前恢复主题与语言，避免闪烁 */
   (function () {
     try {
       var t = localStorage.getItem('pokedex-theme');
       if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      var l = localStorage.getItem('pokedex-lang');
+      if (l === 'zh' || l === 'en') document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
     } catch (e) {}
   })();
 </script>
@@ -36,7 +38,7 @@
 <!-- 顶部导航 -->
 <header class="topbar" id="topbar">
   <div class="topbar-inner glass-heavy">
-    <a class="brand" href="#" aria-label="返回首页">
+    <a class="brand" href="#" aria-label="返回首页" data-i18n-attr="aria-label:brandHome">
       <span class="pokeball" aria-hidden="true">
         <svg class="pb-mark" viewBox="0 0 32 32" aria-hidden="true">
           <defs>
@@ -76,28 +78,32 @@
       </span>
       <span class="brand-text">
         <b>Pokédex</b>
-        <em>图鉴大全</em>
+        <em data-i18n="brandSub">图鉴大全</em>
       </span>
     </a>
 
     <label class="search" for="q">
       <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-      <input id="q" type="search" placeholder="搜索名称、编号或属性…" autocomplete="off" spellcheck="false" aria-label="按名称、编号或属性搜索宝可梦">
+      <input id="q" type="search" placeholder="搜索名称、编号或属性…" autocomplete="off" spellcheck="false" aria-label="按名称、编号或属性搜索宝可梦" data-i18n-attr="aria-label:searchAria">
       <kbd class="kbd-hint" id="kbdHint">Ctrl K</kbd>
     </label>
 
     <nav class="topnav">
+      <button class="ghost-btn lang-btn" id="langBtn" type="button" title="Switch to English" aria-label="Switch to English">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.6 12h16.8"/><path d="M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5s1.3-6.2 3.8-8.5z"/></svg>
+        <span class="lang-label">EN</span>
+      </button>
       <button class="ghost-btn theme-btn" id="themeBtn" title="切换深浅主题" aria-label="切换深浅主题">
         <svg viewBox="0 0 24 24" class="ico ico-moon" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.2 8.2 0 1 0 11.1 11.1z"/></svg>
         <svg viewBox="0 0 24 24" class="ico ico-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
       </button>
-      <button class="ghost-btn" id="surpriseBtn" title="随机遇见一只">
+      <button class="ghost-btn" id="surpriseBtn" title="随机遇见一只" data-i18n-attr="title:randomTitle">
         <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.6" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none"/></svg>
-        <span>随机</span>
+        <span data-i18n="random">随机</span>
       </button>
-      <button class="ghost-btn" id="favBtn" aria-pressed="false" title="只看收藏">
+      <button class="ghost-btn" id="favBtn" aria-pressed="false" title="只看收藏" data-i18n-attr="title:favTitle">
         <svg viewBox="0 0 24 24" class="ico heart" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.7 12 20 12 20z"/></svg>
-        <span>收藏</span>
+        <span data-i18n="fav">收藏</span>
         <b class="counter" id="favCount">0</b>
       </button>
     </nav>
@@ -108,17 +114,17 @@
   <!-- 首屏 -->
   <section class="hero">
     <div class="hero-main">
-      <p class="eyebrow"><span class="dot"></span>POKÉDEX · 宝可梦全国图鉴</p>
-      <h1>遇见每一只<br><span class="ink-gradient">宝可梦</span></h1>
-      <p class="lede">自关都至帕底亚，横跨九个世代。属性、种族值、特性与进化脉络，尽在本站之中。</p>
+      <p class="eyebrow"><span class="dot"></span><span data-i18n="heroEyebrow">POKÉDEX · 宝可梦全国图鉴</span></p>
+      <h1 data-i18n-html="heroTitle">遇见每一只<br><span class="ink-gradient">宝可梦</span></h1>
+      <p class="lede" data-i18n="heroLede">自关都至帕底亚，横跨九个世代。属性、种族值、特性与进化脉络，尽在本站之中。</p>
       <div class="hero-actions">
         <button class="primary-btn" id="exploreBtn">
-          <span>开始探索</span>
+          <span data-i18n="explore">开始探索</span>
           <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
         </button>
         <button class="soft-btn" id="surpriseBtn2" type="button">
           <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.6" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none"/></svg>
-          随机一只
+          <span data-i18n="heroRandom">随机一只</span>
         </button>
       </div>
     </div>
@@ -141,15 +147,15 @@
           <div class="type-chips" id="heroTypes"></div>
         </div>
       </div>
-      <button class="hero-open" id="heroOpen" aria-label="查看详情">
+      <button class="hero-open" id="heroOpen" aria-label="查看详情" data-i18n-attr="aria-label:heroOpenAria">
         <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
       </button>
     </div>
 
     <div class="hero-stats">
-      <div class="stat glass"><b data-count="1025">0</b><span>收录宝可梦</span></div>
-      <div class="stat glass"><b data-count="18">0</b><span>属性类别</span></div>
-      <div class="stat glass"><b data-count="9">0</b><span>世代</span></div>
+      <div class="stat glass"><b data-count="1025">0</b><span data-i18n="statPokemon">收录宝可梦</span></div>
+      <div class="stat glass"><b data-count="18">0</b><span data-i18n="statTypes">属性类别</span></div>
+      <div class="stat glass"><b data-count="9">0</b><span data-i18n="statGens">世代</span></div>
     </div>
   </section>
 
@@ -158,22 +164,22 @@
     <div class="toolbar-glass glass">
       <div class="toolbar-filters">
         <div class="filter-block">
-          <span class="filter-label">属性</span>
-          <div class="chip-row" id="typeRow" role="group" aria-label="按属性筛选"></div>
+          <span class="filter-label" data-i18n="filterTypes">属性</span>
+          <div class="chip-row" id="typeRow" role="group" aria-label="按属性筛选" data-i18n-attr="aria-label:filterTypesAria"></div>
         </div>
         <div class="filter-block">
-          <span class="filter-label">世代</span>
-          <div class="chip-row" id="genRow" role="group" aria-label="按世代筛选"></div>
+          <span class="filter-label" data-i18n="filterGens">世代</span>
+          <div class="chip-row" id="genRow" role="group" aria-label="按世代筛选" data-i18n-attr="aria-label:filterGensAria"></div>
         </div>
       </div>
       <div class="toolbar-divider" aria-hidden="true"></div>
       <div class="filter-block filter-block--sort">
-        <span class="filter-label">排序</span>
+        <span class="filter-label" data-i18n="filterSort">排序</span>
         <div class="sort-row">
           <div class="segmented" id="sortSeg">
-            <button class="seg active" data-sort="id">编号</button>
-            <button class="seg" data-sort="total">种族值</button>
-            <button class="seg" data-sort="name">名称</button>
+            <button class="seg active" data-sort="id"><span data-i18n="sortId">编号</span></button>
+            <button class="seg" data-sort="total"><span data-i18n="sortTotal">种族值</span></button>
+            <button class="seg" data-sort="name"><span data-i18n="sortName">名称</span></button>
           </div>
           <button class="dir-btn" id="sortDir" type="button" aria-label="切换排序方向（当前正序）" title="当前正序，点击切换为倒序">
             <svg viewBox="0 0 24 24" class="ico dir-ico" aria-hidden="true"><path d="M12 19.5V5"/><path d="M5.8 11.2 12 5l6.2 6.2"/></svg>
@@ -183,8 +189,8 @@
       </div>
     </div>
     <div class="result-line">
-      <p id="resultText" aria-live="polite">正在载入图鉴…</p>
-      <button class="text-btn" id="resetBtn" hidden>清除筛选</button>
+      <p id="resultText" aria-live="polite" data-i18n="loadingResult">正在载入图鉴…</p>
+      <button class="text-btn" id="resetBtn" hidden data-i18n="reset">清除筛选</button>
     </div>
   </section>
 
@@ -194,27 +200,27 @@
   <div class="empty" id="empty" hidden>
     <div class="empty-glass glass">
       <svg viewBox="0 0 24 24" class="ico empty-ico" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-      <h3 id="emptyTitle">没有找到这只宝可梦</h3>
-      <p id="emptyDesc">换一个名称、属性，或清除当前筛选条件试试。</p>
-      <button class="primary-btn" id="emptyReset">清除筛选</button>
+      <h3 id="emptyTitle" data-i18n="emptyTitleDefault">没有找到这只宝可梦</h3>
+      <p id="emptyDesc" data-i18n="emptyDescDefault">换一个名称、属性，或清除当前筛选条件试试。</p>
+      <button class="primary-btn" id="emptyReset" data-i18n="reset">清除筛选</button>
     </div>
   </div>
 
   <div class="loader" id="loader" hidden>
     <span class="spinner"></span>
-    <p>调取图鉴数据…</p>
+    <p data-i18n="loaderText">调取图鉴数据…</p>
   </div>
 
   <div id="sentinel" style="height:1px"></div>
 
   <footer class="site-foot">
-    <p>数据来自 <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a> · 宝可梦名称、图像与音频版权归 Nintendo / Creatures Inc. / GAME FREAK inc. 所有</p>
-    <p class="foot-note">本站为非商业性质的资料整理与界面设计实验，与上述权利人无关联；项目源码以 MIT 许可托管于 <a href="https://github.com/yfeiwu/pokedex" target="_blank" rel="noopener">GitHub</a>，素材不在许可范围内。<span id="dataMeta"></span></p>
+    <p><span data-i18n="footerCreditBefore">数据来自 </span><a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a><span data-i18n="footerCreditAfter"> · 宝可梦名称、图像与音频版权归 Nintendo / Creatures Inc. / GAME FREAK inc. 所有</span></p>
+    <p class="foot-note"><span data-i18n="footNoteBefore">本站为非商业性质的资料整理与界面设计实验，与上述权利人无关联；项目源码以 MIT 许可托管于 </span><a href="https://github.com/yfeiwu/pokedex" target="_blank" rel="noopener">GitHub</a><span data-i18n="footNoteAfter">，素材不在许可范围内。</span><span id="dataMeta"></span></p>
   </footer>
 </main>
 
 <!-- 回到顶部 -->
-<button class="to-top" id="toTop" aria-label="回到顶部" title="回到顶部">
+<button class="to-top" id="toTop" aria-label="回到顶部" title="回到顶部" data-i18n-attr="aria-label:toTop;title:toTop">
   <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
 </button>
 
@@ -224,7 +230,7 @@
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dName" tabindex="-1" hidden>
   <div class="drawer-glass glass-heavy">
-    <button class="drawer-close" id="closeBtn" aria-label="关闭详情">
+    <button class="drawer-close" id="closeBtn" aria-label="关闭详情" data-i18n-attr="aria-label:closeDetail">
       <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
     </button>
     <div class="drawer-scroll" id="drawerScroll"></div>
@@ -253,6 +259,6 @@
   </article>
 </template>
 
-<script src="assets/app.js?v=42" type="module"></script>
+<script src="assets/app.js?v=43" type="module"></script>
 </body>
 </html>
