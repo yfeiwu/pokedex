@@ -1391,8 +1391,9 @@ function surprise(e) {
     surpriseTimer = setTimeout(() => openDetail(p.id), 430);
   }
 }
-$('#surpriseBtn').addEventListener('click', surprise);
-$('#surpriseBtn2').addEventListener('click', surprise);
+['#surpriseBtn', '#surpriseBtnQuick', '#surpriseBtn2'].forEach((sel) => {
+  $(sel).addEventListener('click', surprise);
+});
 
 el.heroPanel.addEventListener('click', (e) => {
   const typeBtn = e.target.closest('[data-type]');

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#070a11">
 <link rel="preload" as="image" href="assets/img/f/25.avif" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%2310131a' stroke-width='2.5'/%3E%3Cpath d='M2 16h28' stroke='%2310131a' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff' stroke='%2310131a' stroke-width='2.5'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=67">
+<link rel="stylesheet" href="assets/styles.css?v=69">
 <script>
   /* 在首次绘制前恢复主题与语言，避免闪烁 */
   (function () {
@@ -110,6 +110,11 @@
         <b class="counter" id="favCount">0</b>
       </button>
     </nav>
+
+    <button class="ghost-btn quick-random" id="surpriseBtnQuick" type="button" title="随机遇见一只" data-i18n-attr="title:randomTitle;aria-label:randomTitle">
+      <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.6" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none"/></svg>
+      <span data-i18n="random">随机</span>
+    </button>
 
     <button class="ghost-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="topnav" aria-label="更多操作" data-i18n-attr="aria-label:menuOpen;title:menuOpen">
       <svg viewBox="0 0 24 24" class="ico ico-menu" aria-hidden="true"><path d="M4.5 7.5h15"/><path d="M4.5 12h15"/><path d="M4.5 16.5h15"/></svg>
@@ -267,6 +272,6 @@
   </article>
 </template>
 
-<script src="assets/app.js?v=44" type="module"></script>
+<script src="assets/app.js?v=45" type="module"></script>
 </body>
 </html>

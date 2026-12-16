@@ -469,7 +469,7 @@ svg.ico { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; strok
 
 /* 抽屉内的行标签与状态值：桌面端不显示，移动端展开后由 .topnav 覆盖 */
 .menu-label, .theme-state { display: none; }
-.nav-toggle { display: none; }
+.nav-toggle, .quick-random { display: none; }
 
 .ghost-btn[aria-pressed="true"] {
   background: linear-gradient(160deg, #ff8a86, #e04a45);
@@ -1833,6 +1833,12 @@ html[lang="en"] .chip { padding: 0 9px; }
   .nav-toggle[aria-expanded="true"] .ico-close { display: block; }
   .nav-toggle[aria-expanded="true"] { background: var(--surf-hi); color: var(--ink); }
 
+  /* 随机最常用，留在顶栏外侧；抽屉里不再重复 */
+  .quick-random { display: inline-flex; padding: 0 11px; gap: 6px; }
+  .quick-random .ico { width: 17px; height: 17px; }
+  .quick-random span { display: inline; }
+  .topnav #surpriseBtn { display: none; }
+
   .topnav {
     position: absolute;
     top: calc(100% + 10px);
@@ -1930,6 +1936,12 @@ html[lang="en"] .chip { padding: 0 9px; }
     background: color-mix(in srgb, var(--accent) 14%, transparent);
     color: inherit;
   }
+}
+
+/* 超窄屏把随机按钮收成纯图标，把宽度让给搜索框 */
+@media (max-width: 380px) {
+  .quick-random { width: 38px; padding: 0; justify-content: center; }
+  .quick-random span { display: none; }
 }
 
 /* ---------- 11. 动效偏好 ---------- */

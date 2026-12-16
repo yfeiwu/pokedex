@@ -46,7 +46,7 @@ The interface follows a Liquid Glass style: translucent glass layers over slowly
 | Deep links | `#25` opens the detail view directly; one-click copy link; browser back/forward works |
 | Local preferences | Favorites, theme, and interface language are stored in `localStorage` |
 | Language | Chinese / English toggle in the top bar; defaults to Chinese, remembers the choice, and switches all UI copy, type and region labels, detail sections, and evolution conditions |
-| Mobile | On small screens, language, theme, random and favorites collapse into a menu opened from the top-right button, giving the search field more room |
+| Mobile | On small screens, language, theme and favorites collapse into a menu opened from the top-right button, while "Random" stays in the top bar; the search field gets more room |
 | Keyboard accessible | The main area becomes `inert` while the drawer is open, and focus returns automatically; `Ctrl/⌘ K` focuses search |
 
 ## Technical notes
