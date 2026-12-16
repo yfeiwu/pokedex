@@ -34,6 +34,8 @@
     var(--shadow-md);
 
   --heavy-bg: linear-gradient(160deg, rgba(255, 255, 255, .66) 0%, rgba(255, 255, 255, .44) 48%, rgba(255, 255, 255, .36) 100%);
+  /* 移动端顶栏抽屉：面板嵌在顶栏内，无法再借用页面级模糊，改用更实的底色保证可读 */
+  --menu-bg: linear-gradient(160deg, rgba(255, 255, 255, .99) 0%, rgba(243, 246, 253, .985) 100%);
   --heavy-edge: linear-gradient(146deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, .6) 15%, rgba(255, 255, 255, .08) 42%, rgba(255, 255, 255, .18) 60%, rgba(255, 255, 255, .75) 86%, rgba(255, 255, 255, 1) 100%);
   --heavy-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .98),
@@ -464,6 +466,10 @@ svg.ico { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; strok
 }
 .lang-btn .ico { flex-shrink: 0; }
 .lang-btn .lang-label { white-space: nowrap; }
+
+/* 抽屉内的行标签与状态值：桌面端不显示，移动端展开后由 .topnav 覆盖 */
+.menu-label, .theme-state { display: none; }
+.nav-toggle { display: none; }
 
 .ghost-btn[aria-pressed="true"] {
   background: linear-gradient(160deg, #ff8a86, #e04a45);
@@ -1818,6 +1824,114 @@ html[lang="en"] .chip { padding: 0 9px; }
   .hero h1 { font-size: 38px; }
 }
 
+/* 移动端顶栏抽屉：桌面端的四个操作按钮收进菜单，点右上角按钮展开 */
+@media (max-width: 720px) {
+  .nav-toggle { display: inline-flex; width: 38px; padding: 0; justify-content: center; }
+  .nav-toggle .ico { width: 19px; height: 19px; stroke-width: 1.9; }
+  .nav-toggle .ico-close { display: none; }
+  .nav-toggle[aria-expanded="true"] .ico-menu { display: none; }
+  .nav-toggle[aria-expanded="true"] .ico-close { display: block; }
+  .nav-toggle[aria-expanded="true"] { background: var(--surf-hi); color: var(--ink); }
+
+  .topnav {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 10px;
+    width: min(280px, calc(100vw - 48px));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 8px;
+    border-radius: 20px;
+    background: var(--menu-bg);
+    -webkit-backdrop-filter: blur(36px) saturate(195%);
+    backdrop-filter: blur(36px) saturate(195%);
+    box-shadow: var(--heavy-shadow), 0 20px 40px -22px rgba(8, 12, 24, .55);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px) scale(.97);
+    transform-origin: 100% 0;
+    transition: opacity .2s, transform .28s var(--ease-out), visibility .28s;
+  }
+  .topnav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--heavy-edge);
+    -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .topnav.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .topnav .ghost-btn {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 13px;
+    justify-content: flex-start;
+    gap: 11px;
+    font-size: 13.5px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink);
+  }
+  .topnav .ghost-btn:hover {
+    background: var(--surf-hi);
+    color: var(--ink);
+    box-shadow: none;
+    transform: none;
+  }
+  .topnav .ghost-btn:active { transform: scale(.985); }
+  .topnav .ghost-btn span { display: inline; }
+  .topnav .ghost-btn .ico { width: 19px; height: 19px; flex-shrink: 0; color: var(--ink-3); }
+  .topnav .lang-btn { padding: 0 12px; font-size: 13.5px; }
+  .topnav .lang-btn .ico { display: block; }
+  .topnav .lang-label,
+  .topnav .theme-state {
+    margin-left: auto;
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    line-height: 1.4;
+    color: var(--ink-3);
+    background: var(--well);
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+  .topnav .ghost-btn .counter {
+    display: inline-flex;
+    margin-left: auto;
+    min-width: 20px;
+    justify-content: center;
+  }
+
+  /* 抽屉里用行式高亮表示"只看收藏"已开启，避免整行大红块 */
+  .topnav .ghost-btn[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .topnav .ghost-btn[aria-pressed="true"] .ico { color: inherit; }
+  .topnav .ghost-btn[aria-pressed="true"] .heart { fill: currentColor; stroke: currentColor; }
+  .topnav .ghost-btn[aria-pressed="true"] .counter {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: inherit;
+  }
+}
+
 /* ---------- 11. 动效偏好 ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -1861,6 +1975,7 @@ html[lang="en"] .chip { padding: 0 9px; }
     var(--shadow-md);
 
   --heavy-bg: linear-gradient(160deg, rgba(27, 33, 47, .80) 0%, rgba(18, 23, 34, .74) 48%, rgba(13, 17, 26, .80) 100%);
+  --menu-bg: linear-gradient(160deg, rgba(27, 33, 49, .99) 0%, rgba(13, 17, 26, .985) 100%);
   --heavy-edge: linear-gradient(146deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .3) 15%, rgba(255, 255, 255, .05) 42%, rgba(255, 255, 255, .10) 60%, rgba(255, 255, 255, .34) 86%, rgba(255, 255, 255, .5) 100%);
   --heavy-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .15),

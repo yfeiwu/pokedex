@@ -137,6 +137,12 @@ const I18N = {
     random: '随机',
     favTitle: '只看收藏',
     fav: '收藏',
+    menuOpen: '更多操作',
+    menuNav: '快捷操作',
+    menuLang: '界面语言',
+    menuTheme: '外观主题',
+    themeDark: '深色',
+    themeLight: '浅色',
     heroEyebrow: 'POKÉDEX · 宝可梦全国图鉴',
     heroTitle: '遇见每一只<br><span class="ink-gradient">宝可梦</span>',
     heroLede: '自关都至帕底亚，横跨九个世代。属性、种族值、特性与进化脉络，尽在本站之中。',
@@ -237,6 +243,12 @@ const I18N = {
     random: 'Random',
     favTitle: 'Show favorites only',
     fav: 'Favorites',
+    menuOpen: 'More actions',
+    menuNav: 'Quick actions',
+    menuLang: 'Language',
+    menuTheme: 'Appearance',
+    themeDark: 'Dark',
+    themeLight: 'Light',
     heroEyebrow: 'POKÉDEX · POKÉMON NATIONAL DEX',
     heroTitle: 'Meet every<br><span class="ink-gradient">Pokémon</span>',
     heroLede: 'From Kanto to Paldea, across nine generations. Types, base stats, abilities and evolution paths — all in one place.',
@@ -482,6 +494,7 @@ const el = {
   topbar: $('#topbar'),
   heroPanel: $('.hero-panel'),
   themeBtn: $('#themeBtn'),
+  themeState: $('#themeState'),
   sortDir: $('#sortDir'),
   toTop: $('#toTop'),
   toast: $('#toast'),
@@ -497,6 +510,7 @@ function applyTheme(theme, persist) {
   const label = theme === 'dark' ? t('themeToLight') : t('themeToDark');
   el.themeBtn.setAttribute('aria-label', label);
   el.themeBtn.setAttribute('title', label);
+  if (el.themeState) el.themeState.textContent = theme === 'dark' ? t('themeDark') : t('themeLight');
   if (persist) {
     try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
   }
@@ -1535,7 +1549,54 @@ function initLang() {
   });
 }
 
+/* ---------- 移动端顶栏抽屉 ---------- */
+function initNav() {
+  const nav = $('#topnav');
+  const toggle = $('#navToggle');
+  if (!nav || !toggle) return;
+
+  const isOpen = () => nav.classList.contains('open');
+  const setOpen = (open, focusFirst) => {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open && focusFirst) {
+      const first = nav.querySelector('.ghost-btn');
+      if (first) first.focus({ preventScroll: true });
+    }
+  };
+
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const next = !isOpen();
+    setOpen(next, next && e.detail === 0);
+  });
+
+  // 语言、主题是面板内的开关，保持展开方便连续操作；随机会离开当前视图、收藏会重排列表，点完即收起
+  nav.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ghost-btn');
+    if (btn && btn.id !== 'langBtn' && btn.id !== 'themeBtn') setOpen(false);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!isOpen()) return;
+    if (nav.contains(e.target) || toggle.contains(e.target)) return;
+    setOpen(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    setOpen(false);
+    toggle.focus({ preventScroll: true });
+  });
+
+  const mq = window.matchMedia('(max-width: 720px)');
+  const onBreakpoint = () => { if (!mq.matches) setOpen(false); };
+  if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+  else if (mq.addListener) mq.addListener(onBreakpoint);
+}
+
 initTheme();
 applyStaticI18n();
 initLang();
+initNav();
 boot();
