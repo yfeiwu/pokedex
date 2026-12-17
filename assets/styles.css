@@ -584,8 +584,23 @@ main {
   max-width: 44ch;
   letter-spacing: -.005em;
 }
+/* 英文正文较长：放宽行宽并均衡换行，保证各语言下简介都占两行、高度一致 */
+html[lang="en"] .lede { max-width: 54ch; text-wrap: balance; }
+/* 超窄屏英文眉标略收字距，避免折成两行 */
+@media (max-width: 340px) {
+  html[lang="en"] .eyebrow { letter-spacing: .06em; white-space: nowrap; }
+}
 
 .hero-actions { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+/* 首屏按钮：英文/日文全称在 ≤370px 会折成两行，改用短标签保持三语同高 */
+.hero-actions .lbl-long { display: inline; }
+.hero-actions .lbl-short { display: none; }
+@media (max-width: 370px) {
+  html[lang="en"] .hero-actions .lbl-long,
+  html[lang="ja"] .hero-actions .lbl-long { display: none; }
+  html[lang="en"] .hero-actions .lbl-short,
+  html[lang="ja"] .hero-actions .lbl-short { display: inline; }
+}
 
 .primary-btn {
   display: inline-flex;
