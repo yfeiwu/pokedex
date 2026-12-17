@@ -9,13 +9,13 @@
 | `assets/img/t/**`、`assets/img/f/**` | pokemon.com 官方美术图（`assets.pokemon.com`） | 宝可梦立绘，本地裁剪、缩放并转码为 AVIF |
 | `assets/cries/**` | PokéAPI cries 仓库 | 游戏内叫声，转码为 AAC-LC / M4A |
 | `data/**` | PokéAPI（`pokeapi.co/api/v2`） | 由上游数据整理出的 JSON，含物种、属性、种族值、特性、蛋组、图鉴文本、进化链 |
-| 页面中出现的名称与文本 | 宝可梦系列作品 | 中文标签映射表（属性、能力、蛋组、成长速度、颜色、栖息地、地区）为本项目手工整理，底层事实数据仍源自上述作品 |
+| 页面中出现的名称与文本 | 宝可梦系列作品 | 界面标签映射表（属性、蛋组、成长速度、颜色、栖息地、地区；中/英/日）为本项目手工整理，底层事实数据仍源自上述作品 |
 | `docs/preview.jpg` | 本项目对线上页面的截图 | 截图内容含角色立绘，同素材处理，不适用 MIT |
 | 精灵球图标（`index.html` 内联 SVG 与 favicon） | 本项目自行绘制 | 图形为原创，但所模仿的精灵球外观属于权利人商业标识 |
 
 ## 字体
 
-页面不加载任何网络字体或自带字体文件，字体族全部为系统字体栈（`-apple-system`、`PingFang SC`、`Segoe UI`、`ui-monospace` 等），因此不涉及字体授权，也没有需要随附的字体许可。
+页面不加载任何网络字体或自带字体文件，字体族全部为系统字体栈（`-apple-system`、`PingFang SC`、`Segoe UI`、`Hiragino Kaku Gothic ProN`、`Yu Gothic`、`ui-monospace` 等），因此不涉及字体授权，也没有需要随附的字体许可。
 
 ## 权利归属
 

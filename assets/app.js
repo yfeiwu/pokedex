@@ -7,36 +7,36 @@
 const art = (id, size = 't') => `assets/img/${size}/${id}.avif`;
 
 const TYPES = {
-  normal:   { zh: '一般', en: 'Normal',   c: '#8F948C' },
-  fire:     { zh: '火',   en: 'Fire',     c: '#E2612A' },
-  water:    { zh: '水',   en: 'Water',    c: '#3B8AE0' },
-  electric: { zh: '电',   en: 'Electric', c: '#D2A411' },
-  grass:    { zh: '草',   en: 'Grass',    c: '#4C9A40' },
-  ice:      { zh: '冰',   en: 'Ice',      c: '#45A9B8' },
-  fighting: { zh: '格斗', en: 'Fighting', c: '#BC3A2E' },
-  poison:   { zh: '毒',   en: 'Poison',   c: '#95409C' },
-  ground:   { zh: '地面', en: 'Ground',   c: '#AC8129' },
-  flying:   { zh: '飞行', en: 'Flying',   c: '#7383D6' },
-  psychic:  { zh: '超能力', en: 'Psychic', c: '#DB4472' },
-  bug:      { zh: '虫',   en: 'Bug',      c: '#7E9420' },
-  rock:     { zh: '岩石', en: 'Rock',     c: '#98822F' },
-  ghost:    { zh: '幽灵', en: 'Ghost',    c: '#5A519A' },
-  dragon:   { zh: '龙',   en: 'Dragon',   c: '#5540CB' },
-  dark:     { zh: '恶',   en: 'Dark',     c: '#57503F' },
-  steel:    { zh: '钢',   en: 'Steel',    c: '#6F7E93' },
-  fairy:    { zh: '妖精', en: 'Fairy',    c: '#C9689A' },
+  normal:  { zh: '一般', en: 'Normal', ja: 'ノーマル', c: '#8F948C' },
+  fire:    { zh: '火', en: 'Fire', ja: 'ほのお', c: '#E2612A' },
+  water:   { zh: '水', en: 'Water', ja: 'みず', c: '#3B8AE0' },
+  electric: { zh: '电', en: 'Electric', ja: 'でんき', c: '#D2A411' },
+  grass:   { zh: '草', en: 'Grass', ja: 'くさ', c: '#4C9A40' },
+  ice:     { zh: '冰', en: 'Ice', ja: 'こおり', c: '#45A9B8' },
+  fighting: { zh: '格斗', en: 'Fighting', ja: 'かくとう', c: '#BC3A2E' },
+  poison:  { zh: '毒', en: 'Poison', ja: 'どく', c: '#95409C' },
+  ground:  { zh: '地面', en: 'Ground', ja: 'じめん', c: '#AC8129' },
+  flying:  { zh: '飞行', en: 'Flying', ja: 'ひこう', c: '#7383D6' },
+  psychic: { zh: '超能力', en: 'Psychic', ja: 'エスパー', c: '#DB4472' },
+  bug:     { zh: '虫', en: 'Bug', ja: 'むし', c: '#7E9420' },
+  rock:    { zh: '岩石', en: 'Rock', ja: 'いわ', c: '#98822F' },
+  ghost:   { zh: '幽灵', en: 'Ghost', ja: 'ゴースト', c: '#5A519A' },
+  dragon:  { zh: '龙', en: 'Dragon', ja: 'ドラゴン', c: '#5540CB' },
+  dark:    { zh: '恶', en: 'Dark', ja: 'あく', c: '#57503F' },
+  steel:   { zh: '钢', en: 'Steel', ja: 'はがね', c: '#6F7E93' },
+  fairy:   { zh: '妖精', en: 'Fairy', ja: 'フェアリー', c: '#C9689A' },
 };
 
 const GENS = {
-  1: { zh: '关都', en: 'Kanto' },
-  2: { zh: '城都', en: 'Johto' },
-  3: { zh: '丰缘', en: 'Hoenn' },
-  4: { zh: '神奥', en: 'Sinnoh' },
-  5: { zh: '合众', en: 'Unova' },
-  6: { zh: '卡洛斯', en: 'Kalos' },
-  7: { zh: '阿罗拉', en: 'Alola' },
-  8: { zh: '伽勒尔', en: 'Galar' },
-  9: { zh: '帕底亚', en: 'Paldea' },
+  1: { zh: '关都', en: 'Kanto', ja: 'カントー' },
+  2: { zh: '城都', en: 'Johto', ja: 'ジョウト' },
+  3: { zh: '丰缘', en: 'Hoenn', ja: 'ホウエン' },
+  4: { zh: '神奥', en: 'Sinnoh', ja: 'シンオウ' },
+  5: { zh: '合众', en: 'Unova', ja: 'イッシュ' },
+  6: { zh: '卡洛斯', en: 'Kalos', ja: 'カロス' },
+  7: { zh: '阿罗拉', en: 'Alola', ja: 'アローラ' },
+  8: { zh: '伽勒尔', en: 'Galar', ja: 'ガラル' },
+  9: { zh: '帕底亚', en: 'Paldea', ja: 'パルデア' },
 };
 // 世代色：取各世代代表作的版本色，保证九个色相互相可辨
 const GEN_COLORS = {
@@ -51,44 +51,44 @@ const GEN_COLORS = {
   9: '#6f53bd', // 帕底亚 · 紫罗兰
 };
 const STATS = {
-  hp: { zh: '体力', en: 'HP' },
-  attack: { zh: '攻击', en: 'Attack' },
-  defense: { zh: '防御', en: 'Defense' },
-  'special-attack': { zh: '特攻', en: 'Sp. Atk' },
-  'special-defense': { zh: '特防', en: 'Sp. Def' },
-  speed: { zh: '速度', en: 'Speed' },
+  hp: { zh: '体力', en: 'HP', ja: 'HP' },
+  attack: { zh: '攻击', en: 'Attack', ja: 'こうげき' },
+  defense: { zh: '防御', en: 'Defense', ja: 'ぼうぎょ' },
+  'special-attack': { zh: '特攻', en: 'Sp. Atk', ja: 'とくこう' },
+  'special-defense': { zh: '特防', en: 'Sp. Def', ja: 'とくぼう' },
+  speed: { zh: '速度', en: 'Speed', ja: 'すばやさ' },
 };
 const GROWTH = {
-  slow: { zh: '慢', en: 'Slow' },
-  medium: { zh: '中等', en: 'Medium' },
-  fast: { zh: '快', en: 'Fast' },
-  'medium-slow': { zh: '较慢', en: 'Medium Slow' },
-  'slow-then-very-fast': { zh: '先慢后快', en: 'Erratic' },
-  'fast-then-very-slow': { zh: '先快后慢', en: 'Fluctuating' },
+  slow: { zh: '慢', en: 'Slow', ja: '遅い' },
+  medium: { zh: '中等', en: 'Medium', ja: 'ふつう' },
+  fast: { zh: '快', en: 'Fast', ja: '速い' },
+  'medium-slow': { zh: '较慢', en: 'Medium Slow', ja: 'やや遅い' },
+  'slow-then-very-fast': { zh: '先慢后快', en: 'Erratic', ja: '遅い→とても速い' },
+  'fast-then-very-slow': { zh: '先快后慢', en: 'Fluctuating', ja: '速い→とても遅い' },
 };
 const COLOR = {
-  black: { zh: '黑色', en: 'Black' }, blue: { zh: '蓝色', en: 'Blue' }, brown: { zh: '褐色', en: 'Brown' },
-  gray: { zh: '灰色', en: 'Gray' }, green: { zh: '绿色', en: 'Green' }, pink: { zh: '粉色', en: 'Pink' },
-  purple: { zh: '紫色', en: 'Purple' }, red: { zh: '红色', en: 'Red' }, white: { zh: '白色', en: 'White' },
-  yellow: { zh: '黄色', en: 'Yellow' },
+  black: { zh: '黑色', en: 'Black', ja: '黒' }, blue: { zh: '蓝色', en: 'Blue', ja: '青' }, brown: { zh: '褐色', en: 'Brown', ja: '茶色' },
+  gray: { zh: '灰色', en: 'Gray', ja: 'グレー' }, green: { zh: '绿色', en: 'Green', ja: '緑' }, pink: { zh: '粉色', en: 'Pink', ja: 'ピンク' },
+  purple: { zh: '紫色', en: 'Purple', ja: '紫' }, red: { zh: '红色', en: 'Red', ja: '赤' }, white: { zh: '白色', en: 'White', ja: '白' },
+  yellow: { zh: '黄色', en: 'Yellow', ja: '黄色' },
 };
 const EGG = {
-  monster: { zh: '怪兽', en: 'Monster' }, water1: { zh: '水中1', en: 'Water 1' },
-  bug: { zh: '虫', en: 'Bug' }, flying: { zh: '飞行', en: 'Flying' },
-  field: { zh: '陆上', en: 'Field' }, ground: { zh: '陆上', en: 'Field' },
-  fairy: { zh: '妖精', en: 'Fairy' }, plant: { zh: '植物', en: 'Grass' },
-  grass: { zh: '植物', en: 'Grass' }, humanlike: { zh: '人形', en: 'Human-Like' },
-  water3: { zh: '水中3', en: 'Water 3' }, mineral: { zh: '矿物', en: 'Mineral' },
-  amorphous: { zh: '不定形', en: 'Amorphous' }, water2: { zh: '水中2', en: 'Water 2' },
-  ditto: { zh: '百变怪', en: 'Ditto' }, dragon: { zh: '龙', en: 'Dragon' },
-  undiscovered: { zh: '未发现', en: 'Undiscovered' },
+  monster: { zh: '怪兽', en: 'Monster', ja: 'モンスター' }, water1: { zh: '水中1', en: 'Water 1', ja: '水中1' },
+  bug: { zh: '虫', en: 'Bug', ja: '虫' }, flying: { zh: '飞行', en: 'Flying', ja: '飛行' },
+  field: { zh: '陆上', en: 'Field', ja: '陸上' }, ground: { zh: '陆上', en: 'Field', ja: '陸上' },
+  fairy: { zh: '妖精', en: 'Fairy', ja: '妖精' }, plant: { zh: '植物', en: 'Grass', ja: '植物' },
+  grass: { zh: '植物', en: 'Grass', ja: '植物' }, humanlike: { zh: '人形', en: 'Human-Like', ja: '人型' },
+  water3: { zh: '水中3', en: 'Water 3', ja: '水中3' }, mineral: { zh: '矿物', en: 'Mineral', ja: '鉱物' },
+  amorphous: { zh: '不定形', en: 'Amorphous', ja: '不定形' }, water2: { zh: '水中2', en: 'Water 2', ja: '水中2' },
+  ditto: { zh: '百变怪', en: 'Ditto', ja: 'メタモン' }, dragon: { zh: '龙', en: 'Dragon', ja: 'ドラゴン' },
+  undiscovered: { zh: '未发现', en: 'Undiscovered', ja: '未発見' },
 };
 const HABITAT = {
-  cave: { zh: '洞窟', en: 'Cave' }, forest: { zh: '森林', en: 'Forest' },
-  grassland: { zh: '草原', en: 'Grassland' }, mountain: { zh: '山地', en: 'Mountain' },
-  rare: { zh: '稀有', en: 'Rare' }, 'rough-terrain': { zh: '崎岖地带', en: 'Rough Terrain' },
-  sea: { zh: '海洋', en: 'Sea' }, urban: { zh: '城市', en: 'Urban' },
-  'waters-edge': { zh: '水边', en: "Water's Edge" },
+  cave: { zh: '洞窟', en: 'Cave', ja: '洞窟' }, forest: { zh: '森林', en: 'Forest', ja: '森林' },
+  grassland: { zh: '草原', en: 'Grassland', ja: '草原' }, mountain: { zh: '山地', en: 'Mountain', ja: '山岳' },
+  rare: { zh: '稀有', en: 'Rare', ja: '希少' }, 'rough-terrain': { zh: '崎岖地带', en: 'Rough Terrain', ja: '荒地' },
+  sea: { zh: '海洋', en: 'Sea', ja: '海' }, urban: { zh: '城市', en: 'Urban', ja: '都市' },
+  'waters-edge': { zh: '水边', en: "Water's Edge", ja: '水辺' },
 };
 
 const ITEM_ZH = {
@@ -113,10 +113,13 @@ const LOC_ZH = {
   'dusty-bowl': '沙尘洼地', 'vast-poni-canyon': '波尼大峡谷', 'mount-lanakila': '拉纳基拉山',
 };
 
-/* ---------- 国际化：界面文案字典（数据层的中英文已在 data/ 中） ---------- */
+/* ---------- 国际化：中/英/日三语界面文案字典（数据层的三语字段在 data/ 中） ---------- */
 const LANG_KEY = 'pokedex-lang';
 function readLang() {
-  try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'zh'; } catch { return 'zh'; }
+  try {
+    const v = localStorage.getItem(LANG_KEY);
+    return v === 'en' || v === 'ja' ? v : 'zh';
+  } catch { return 'zh'; }
 }
 let lang = readLang();
 
@@ -333,6 +336,112 @@ const I18N = {
     muQuarter: 'Takes 1/4× damage',
     muZero: 'Immune (0× damage)',
   },
+  ja: {
+    docTitle: 'ポケモン全国図鑑',
+    docDesc: '第1世代から第9世代までの全1025匹のポケモンを収録したインタラクティブ図鑑。タイプ、種族値、とくせい、タイプ相性、進化チェーン、図鑑説明をリキッドグラス調のUIで紹介します。',
+    brandHome: 'ホームに戻る',
+    brandSub: '全国図鑑',
+    searchWide: '名前・番号・タイプで検索…',
+    searchShort: '検索…',
+    searchAria: '名前・番号・タイプでポケモンを検索',
+    themeToLight: 'ライトテーマに切り替え',
+    themeToDark: 'ダークテーマに切り替え',
+    langLabel: '中文',
+    langTitle: '切换为中文',
+    randomTitle: 'ランダムに1匹表示',
+    random: 'ランダム',
+    favTitle: 'お気に入りのみ表示',
+    fav: 'お気に入り',
+    menuOpen: 'その他の操作',
+    menuNav: 'クイック操作',
+    menuLang: '表示言語',
+    menuTheme: '外観テーマ',
+    themeDark: 'ダーク',
+    themeLight: 'ライト',
+    heroEyebrow: 'POKÉDEX · ポケモン全国図鑑',
+    heroTitle: 'すべての<br><span class="ink-gradient">ポケモン</span>に出会う',
+    heroLede: 'カントーからパルデアまで、全9世代。タイプ、種族値、とくせい、進化の道すじを、この図鑑にまとめました。',
+    explore: '探索をはじめる',
+    heroRandom: 'ランダムに1匹',
+    heroOpenAria: '詳細を見る',
+    statPokemon: '収録ポケモン',
+    statTypes: 'タイプ',
+    statGens: '世代',
+    filterTypes: 'タイプ',
+    filterGens: '世代',
+    filterSort: '並び替え',
+    filterTypesAria: 'タイプで絞り込み',
+    filterGensAria: '世代で絞り込み',
+    sortId: '番号',
+    sortTotal: '種族値',
+    sortName: '名前',
+    sortDirLabel: (desc) => (desc ? '降順' : '昇順'),
+    sortDirAria: (desc) => `並び順を切り替え（現在${desc ? '降順' : '昇順'}）`,
+    sortDirTitle: (desc) => `現在${desc ? '降順' : '昇順'}。クリックで${desc ? '昇順' : '降順'}に切り替え`,
+    loadingResult: '図鑑を読み込み中…',
+    reset: 'フィルターを解除',
+    emptyTitleDefault: 'ポケモンが見つかりません',
+    emptyDescDefault: '名前やタイプを変えるか、フィルターを解除してみてください。',
+    emptyTitleNoFav: 'お気に入りはまだありません',
+    emptyDescNoFav: 'カード右上のハートを押すと、お気に入りに追加できます。',
+    emptyDescFavFiltered: 'お気に入りの中に条件に合うポケモンがいません。条件を広げてみてください。',
+    loaderText: '図鑑データを取得中…',
+    footerCreditBefore: 'データ提供：',
+    footerCreditAfter: ' · ポケモンの名前・画像・音声の著作権は Nintendo / Creatures Inc. / GAME FREAK inc. に帰属します',
+    footNoteBefore: '本サイトは非営利の資料整理とUIデザインの実験であり、上記の権利者とは無関係です。ソースコードは MIT ライセンスで公開しています：',
+    footNoteAfter: '（素材はライセンス対象外です）。',
+    dataVersion: (day) => `データ更新日 ${day}`,
+    toTop: 'トップへ戻る',
+    closeDetail: '詳細を閉じる',
+    cardFav: 'お気に入り',
+    all: 'すべて',
+    typeChipTitle: (name) => `${name}タイプで絞り込み`,
+    errorLoad: '図鑑データの読み込みに失敗しました。ページを再読み込みしてください。',
+    resultLine: ({ n, avg, active, favOnly }) => `${active ? '絞り込み結果' : '全国図鑑'} <b>${n}</b> 匹${favOnly ? 'のお気に入り' : 'のポケモン'} · 平均種族値 <b>${avg}</b>`,
+    resultEmpty: '条件に合うポケモンがいません',
+    resultNoFav: 'お気に入りはまだ空です',
+    cardAria: (p) => `${p.ja || p.name}、${p.en}、No.${p.id}`,
+    flavorBadge: '図鑑',
+    flavorFallbackNote: (tag) => `${tag} · 日本語訳なし`,
+    baseStatsHead: 'Base Stats · 種族値',
+    totalHint: '合計',
+    profileHead: 'Profile · 基本情報',
+    genHint: (gen, name) => `第${gen}世代${name ? ` · ${name}` : ''}`,
+    matchupsHead: 'Matchups · タイプ相性',
+    matchupsHint: '攻撃を受けたとき',
+    abilitiesHead: 'Abilities · とくせい',
+    evolutionHead: 'Evolution · 進化チェーン',
+    evoHint: 'クリックで切替',
+    noData: 'データなし',
+    prev: '前の1匹',
+    next: '次の1匹',
+    copyLink: 'リンクをコピー',
+    copyLinkTitle: 'このポケモンのリンクをコピー',
+    hiddenAbility: '隠れとくせい',
+    genderless: '性別なし',
+    maleOnly: 'オスのみ',
+    femaleOnly: 'メスのみ',
+    infoHeight: '高さ',
+    infoWeight: '重さ',
+    infoCapture: '捕獲率',
+    infoBaseExp: '基礎経験値',
+    infoGrowth: '成長速度',
+    infoGender: '性別比',
+    infoEgg: 'タマゴグループ',
+    infoColor: '色',
+    infoHabitat: '生息地',
+    unknown: '不明',
+    legendary: '伝説のポケモン',
+    mythical: '幻のポケモン',
+    cryPlay: '鳴き声を再生',
+    cryStop: '鳴き声を停止',
+    toastCopied: 'リンクをコピーしました',
+    mu4: '4倍のダメージを受ける',
+    mu2: '2倍のダメージを受ける',
+    muHalf: '1/2倍のダメージを受ける',
+    muQuarter: '1/4倍のダメージを受ける',
+    muZero: 'ダメージを受けない（0倍）',
+  },
 };
 
 const t = (key) => {
@@ -376,48 +485,58 @@ const MU_GROUPS = [
 
 function formatCond(d) {
   if (!d) return null;
+  const ja = lang === 'ja';
   const en = lang === 'en';
+  const L = (zh, eng, jp) => (ja ? jp : en ? eng : zh);
   const bits = [];
-  const itemName = (n) => (en ? humanize(n) : ITEM_ZH[n] || n.replace(/-/g, ' '));
-  const moveName = (n) => (en ? humanize(n) : MOVE_ZH[n] || n.replace(/-/g, ' '));
-  const locName = (n) => (en ? humanize(n) : LOC_ZH[n] || n.replace(/-/g, ' '));
+  const itemName = (n) => L(ITEM_ZH[n] || n.replace(/-/g, ' '), humanize(n), humanize(n));
+  const moveName = (n) => L(MOVE_ZH[n] || n.replace(/-/g, ' '), humanize(n), humanize(n));
+  const locName = (n) => L(LOC_ZH[n] || n.replace(/-/g, ' '), humanize(n), humanize(n));
   const speciesName = (slug) => {
     const sp = state.bySlug.get(slug);
-    return sp ? (en ? sp.en : sp.name) : humanize(slug);
+    return sp ? L(sp.name, sp.en, sp.ja || humanize(slug)) : humanize(slug);
   };
   if (d.min_level) bits.push(`Lv.${d.min_level}`);
-  if (d.item) bits.push(en ? `Use ${itemName(d.item.name)}` : `使用${itemName(d.item.name)}`);
+  if (d.item) bits.push(L(`使用${itemName(d.item.name)}`, `Use ${itemName(d.item.name)}`, `${itemName(d.item.name)}を使用`));
   if (d.trigger?.name === 'trade') {
     const partner = d.trade_species ? speciesName(d.trade_species.name) : null;
     bits.push(partner
-      ? (en ? `Trade with ${partner}` : `与${partner}交换`)
-      : (en ? 'Trade' : '通信交换'));
+      ? L(`与${partner}交换`, `Trade with ${partner}`, `${partner}と通信交換`)
+      : L('通信交换', 'Trade', '通信交換'));
   }
-  if (d.held_item) bits.push(en ? `Hold ${itemName(d.held_item.name)}` : `携带${itemName(d.held_item.name)}`);
-  if (d.known_move) bits.push(en ? `Know ${moveName(d.known_move.name)}` : `学会${moveName(d.known_move.name)}`);
-  if (d.known_move_type) bits.push(en ? `Know a ${typeName(d.known_move_type.name)}-type move` : `学会${typeName(d.known_move_type.name)}属性招式`);
-  if (d.location) bits.push(en ? `At ${locName(d.location.name)}` : `在${locName(d.location.name)}`);
-  if (d.min_happiness) bits.push(en ? `Friendship ${d.min_happiness}` : `亲密度 ${d.min_happiness}`);
-  if (d.min_affection) bits.push(en ? `Affection ${d.min_affection}` : `友好度 ${d.min_affection}`);
-  if (d.min_beauty) bits.push(en ? `Beauty ${d.min_beauty}` : `美丽度 ${d.min_beauty}`);
+  if (d.held_item) bits.push(L(`携带${itemName(d.held_item.name)}`, `Hold ${itemName(d.held_item.name)}`, `${itemName(d.held_item.name)}を持たせる`));
+  if (d.known_move) bits.push(L(`学会${moveName(d.known_move.name)}`, `Know ${moveName(d.known_move.name)}`, `${moveName(d.known_move.name)}を覚える`));
+  if (d.known_move_type) {
+    const tn = typeName(d.known_move_type.name);
+    bits.push(L(`学会${tn}属性招式`, `Know a ${tn}-type move`, `${tn}タイプの技を覚える`));
+  }
+  if (d.location) bits.push(L(`在${locName(d.location.name)}`, `At ${locName(d.location.name)}`, `${locName(d.location.name)}で`));
+  if (d.min_happiness) bits.push(L(`亲密度 ${d.min_happiness}`, `Friendship ${d.min_happiness}`, `なつき度 ${d.min_happiness}`));
+  if (d.min_affection) bits.push(L(`友好度 ${d.min_affection}`, `Affection ${d.min_affection}`, `なかよし度 ${d.min_affection}`));
+  if (d.min_beauty) bits.push(L(`美丽度 ${d.min_beauty}`, `Beauty ${d.min_beauty}`, `うつくしさ ${d.min_beauty}`));
   if (d.time_of_day) {
     const tdd = d.time_of_day;
-    bits.push(en ? (tdd === 'day' ? 'Daytime' : tdd === 'night' ? 'Nighttime' : tdd) : (tdd === 'day' ? '白天' : tdd === 'night' ? '夜晚' : tdd));
+    const day = tdd === 'day';
+    const night = tdd === 'night';
+    bits.push(ja ? (day ? '昼' : night ? '夜' : tdd) : en ? (day ? 'Daytime' : night ? 'Nighttime' : tdd) : (day ? '白天' : night ? '夜晚' : tdd));
   }
-  if (d.rain || d.needs_overworld_rain) bits.push(en ? 'While raining' : '下雨时');
-  if (d.upside_down || d.turn_upside_down) bits.push(en ? 'Upside-down console' : '倒置主机');
-  if (d.gender === 1) bits.push(en ? 'Female' : '雌性');
-  if (d.gender === 2) bits.push(en ? 'Male' : '雄性');
-  if (d.relative_physical_stats === 1) bits.push(en ? 'Attack > Defense' : '攻击 > 防御');
-  if (d.relative_physical_stats === 0) bits.push(en ? 'Attack = Defense' : '攻击 = 防御');
-  if (d.relative_physical_stats === -1) bits.push(en ? 'Attack < Defense' : '攻击 < 防御');
+  if (d.rain || d.needs_overworld_rain) bits.push(L('下雨时', 'While raining', '雨のとき'));
+  if (d.upside_down || d.turn_upside_down) bits.push(L('倒置主机', 'Upside-down console', '本体を逆さまにする'));
+  if (d.gender === 1) bits.push(L('雌性', 'Female', 'メス'));
+  if (d.gender === 2) bits.push(L('雄性', 'Male', 'オス'));
+  if (d.relative_physical_stats === 1) bits.push(L('攻击 > 防御', 'Attack > Defense', 'こうげき > ぼうぎょ'));
+  if (d.relative_physical_stats === 0) bits.push(L('攻击 = 防御', 'Attack = Defense', 'こうげき = ぼうぎょ'));
+  if (d.relative_physical_stats === -1) bits.push(L('攻击 < 防御', 'Attack < Defense', 'こうげき < ぼうぎょ'));
   if (d.party_species) {
     const mate = speciesName(d.party_species.name);
-    bits.push(en ? `With ${mate} in the party` : `队伍中有${mate}`);
+    bits.push(L(`队伍中有${mate}`, `With ${mate} in the party`, `手持ちに${mate}がいる`));
   }
-  if (d.party_type) bits.push(en ? `With a ${typeName(d.party_type.name)}-type in the party` : `队伍有${typeName(d.party_type.name)}属性`);
-  if (d.min_steps) bits.push(en ? `Walk ${d.min_steps} steps` : `走 ${d.min_steps} 步`);
-  if (d.min_damage_taken) bits.push(en ? `Take ${d.min_damage_taken} damage` : `承受 ${d.min_damage_taken} 伤害`);
+  if (d.party_type) {
+    const tn = typeName(d.party_type.name);
+    bits.push(L(`队伍有${tn}属性`, `With a ${tn}-type in the party`, `手持ちに${tn}タイプがいる`));
+  }
+  if (d.min_steps) bits.push(L(`走 ${d.min_steps} 步`, `Walk ${d.min_steps} steps`, `${d.min_steps}歩歩く`));
+  if (d.min_damage_taken) bits.push(L(`承受 ${d.min_damage_taken} 伤害`, `Take ${d.min_damage_taken} damage`, `${d.min_damage_taken}ダメージを受ける`));
   return bits.join(' · ') || null;
 }
 
@@ -426,10 +545,13 @@ const MAX_ID = 1025;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const typeName = (t) => TYPES[t]?.[lang] ?? t;
+const typeName = (t) => TYPES[t]?.[lang] ?? TYPES[t]?.zh ?? t;
 const typeColor = (t) => TYPES[t]?.c ?? '#8FA0BF';
 const genName = (g) => GENS[g]?.[lang] ?? '';
 const pad = (n) => String(n).padStart(3, '0');
+// 列表项用 ja，详情记录用 nameJa；其他语言主名/副名规则保持一致
+const nameOf = (p) => (lang === 'ja' ? (p.ja || p.nameJa || p.name) : lang === 'en' ? (p.en || p.nameEn) : p.name);
+const altNameOf = (p) => (lang === 'en' ? p.name : (p.en || p.nameEn || ''));
 
 const state = {
   all: [],
@@ -660,10 +782,13 @@ function applyFilters({ keepScroll = false, forceScroll = false } = {}) {
         const hit =
           p.name.toLowerCase().includes(q) ||
           p.en.toLowerCase().includes(q) ||
+          (p.ja || '').toLowerCase().includes(q) ||
           p.slug.includes(q) ||
           p.types.some((t) => {
             const info = TYPES[t];
-            return info ? info.zh.includes(q) || info.en.toLowerCase().includes(q) || typeName(t).toLowerCase().includes(q) : false;
+            return info
+              ? info.zh.includes(q) || info.en.toLowerCase().includes(q) || (info.ja || '').includes(q) || typeName(t).toLowerCase().includes(q)
+              : false;
           }) ||
           (qNum && p.id === Number(qNum[1]));
         if (!hit) return false;
@@ -675,6 +800,7 @@ function applyFilters({ keepScroll = false, forceScroll = false } = {}) {
       if (state.sort === 'total') return (a.total - b.total) * d || a.id - b.id;
       if (state.sort === 'name') {
         if (lang === 'en') return (a.en.localeCompare(b.en, 'en') * d) || a.id - b.id;
+        if (lang === 'ja') return ((a.ja || a.name).localeCompare(b.ja || b.name, 'ja') * d) || a.id - b.id;
         return (a.name.localeCompare(b.name, 'zh-CN') * d) || a.id - b.id;
       }
       return (a.id - b.id) * d;
@@ -704,8 +830,8 @@ function renderBatch() {
     node.style.animationDelay = `${Math.min(i, 16) * 20}ms`;
     node.setAttribute('aria-label', tx('cardAria', p));
 
-    const primary = lang === 'en' ? p.en : p.name;
-    const secondary = lang === 'en' ? p.name : p.en;
+    const primary = nameOf(p);
+    const secondary = altNameOf(p);
 
     node.querySelector('.dex-no').textContent = '#' + pad(p.id);
 
@@ -816,9 +942,9 @@ function setHero(id) {
   const tc = typeColor(p.types[0]);
   el.heroPanel.style.setProperty('--tc', tc);
   $('#heroNo').textContent = '#' + pad(p.id);
-  const primary = lang === 'en' ? p.en : p.name;
+  const primary = nameOf(p);
   $('#heroName').textContent = primary;
-  $('#heroEn').textContent = lang === 'en' ? p.name : p.en;
+  $('#heroEn').textContent = altNameOf(p);
   const img = $('#heroImg');
   img.src = art(p.id, 'f');
   img.alt = primary;
@@ -1040,14 +1166,20 @@ function detailHtml(p) {
   const abilities = p.abilities.map((a, i) => `
     <div class="ability">
       <span class="num">0${i + 1}</span>
-      <span class="name">${lang === 'en' ? humanize(a.slug) : a.name}</span>
+      <span class="name">${lang === 'en' ? humanize(a.slug) : lang === 'ja' ? (a.nameJa || humanize(a.slug)) : a.name}</span>
       ${a.hidden ? `<span class="tag">${t('hiddenAbility')}</span>` : ''}
       <span class="slug">${a.slug}</span>
     </div>`).join('');
 
-  const flavor = lang === 'zh'
-    ? (p.flavorZh ? { text: p.flavorZh, lang: null } : p.flavorEn ? { text: p.flavorEn, lang: 'EN' } : null)
-    : (p.flavorEn ? { text: p.flavorEn, lang: null } : p.flavorZh ? { text: p.flavorZh, lang: 'ZH' } : null);
+  const flavorOrder = {
+    zh: [['flavorZh', null], ['flavorEn', 'EN'], ['flavorJa', 'JA']],
+    en: [['flavorEn', null], ['flavorZh', 'ZH'], ['flavorJa', 'JA']],
+    ja: [['flavorJa', null], ['flavorEn', 'EN'], ['flavorZh', 'ZH']],
+  }[lang];
+  let flavor = null;
+  for (const [key, tag] of flavorOrder) {
+    if (p[key]) { flavor = { text: p[key], lang: tag }; break; }
+  }
 
   const mu = matchups(p.types);
   const muHtml = MU_GROUPS
@@ -1060,9 +1192,14 @@ function detailHtml(p) {
       return `<div class="mu-row"><span class="mu-label is-${tone}" title="${t(noteKey)}">${label}</span><div class="mu-chips">${chips}</div></div>`;
     }).join('');
 
-  const primaryName = lang === 'en' ? p.nameEn : p.name;
-  const secondaryName = lang === 'en' ? p.name : p.nameEn;
-  const genus = lang === 'en' ? (p.genusEn || p.genusZh) : (p.genusZh || p.genusEn);
+  const primaryName = nameOf(p);
+  const secondaryName = altNameOf(p);
+  const tertiaryName = lang === 'ja' ? p.name : p.nameJa;
+  const genus = lang === 'ja'
+    ? (p.genusJa || p.genusZh || p.genusEn)
+    : lang === 'en'
+      ? (p.genusEn || p.genusZh)
+      : (p.genusZh || p.genusEn);
 
   return `
   <div class="detail-hero" style="--tc:${tc}">
@@ -1081,7 +1218,7 @@ function detailHtml(p) {
     <div class="detail-sub">
       <span class="detail-en">${secondaryName}</span>
       <span class="detail-sep"></span>
-      <span class="detail-ja">${p.nameJa || ''}</span>
+      <span class="detail-ja">${tertiaryName || ''}</span>
       ${genus ? `<span class="detail-genus">${genus}</span>` : ''}
       ${p.legendary ? `<span class="detail-genus">${t('legendary')}</span>` : ''}
       ${p.mythical ? `<span class="detail-genus">${t('mythical')}</span>` : ''}
@@ -1145,7 +1282,11 @@ function evoArrow(cond) {
 function evoNode(n, currentId) {
   const sp = state.byId.get(n.id);
   const tc = sp ? typeColor(sp.types[0]) : '#8FA0BF';
-  const label = lang === 'en' ? (sp?.en || humanize(n.name)) : (sp?.name || n.zh || n.name);
+  const label = lang === 'en'
+    ? (sp?.en || humanize(n.name))
+    : lang === 'ja'
+      ? (sp?.ja || humanize(n.name))
+      : (sp?.name || n.zh || n.name);
   return `<button class="evo-node ${n.id === currentId ? 'current' : ''}" data-goto="${n.id}" style="--tc:${tc}">
     <img src="${art(n.id, 't')}" alt="${label}" loading="lazy">
     <span>${label}</span>
@@ -1489,7 +1630,7 @@ function initHash() {
 
 /* ---------- 语言切换 ---------- */
 function applyStaticI18n() {
-  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+  document.documentElement.lang = lang === 'en' ? 'en' : lang === 'ja' ? 'ja' : 'zh-CN';
   document.title = t('docTitle');
   const desc = document.querySelector('meta[name="description"]');
   if (desc) desc.setAttribute('content', t('docDesc'));
@@ -1544,7 +1685,8 @@ function initLang() {
   applyLangButton();
   const btn = $('#langBtn');
   btn?.addEventListener('click', () => {
-    lang = lang === 'zh' ? 'en' : 'zh';
+    const order = ['zh', 'en', 'ja'];
+    lang = order[(order.indexOf(lang) + 1) % order.length];
     try { localStorage.setItem(LANG_KEY, lang); } catch {}
     applyLanguage();
   });

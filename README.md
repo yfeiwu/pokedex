@@ -38,14 +38,14 @@ The interface follows a Liquid Glass style: translucent glass layers over slowly
 
 | Feature | Details |
 |---|---|
-| Search | Fuzzy matching across Chinese name, English name, number (`25` or `#25`), and type names |
+| Search | Fuzzy matching across Chinese, English, and Japanese names, number (`25` or `#25`), and type names in any of the three languages |
 | Filters | Multi-select types and generations, stackable with "favorites only"; type badges on cards are clickable filters |
 | Sorting | By number / base stat total / name, ascending or descending |
 | Detail view | Six base stats, defensive type matchups (4× / 2× / 1 / ½× / ¼× / 0×), evolution chain, Pokédex entries, cry |
 | Random | A "Random" entry on the hero and in the top bar |
 | Deep links | `#25` opens the detail view directly; one-click copy link; browser back/forward works |
 | Local preferences | Favorites, theme, and interface language are stored in `localStorage` |
-| Language | Chinese / English toggle in the top bar; defaults to Chinese, remembers the choice, and switches all UI copy, type and region labels, detail sections, and evolution conditions |
+| Language | A top-bar button cycles through Chinese, English, and Japanese (showing the next language); defaults to Chinese, remembers the choice, and switches all UI copy, type and region labels, detail sections, ability names, Pokédex entries, and evolution conditions |
 | Mobile | On small screens, language, theme and favorites collapse into a menu opened from the top-right button, while "Random" stays in the top bar; the search field gets more room |
 | Keyboard accessible | The main area becomes `inert` while the drawer is open, and focus returns automatically; `Ctrl/⌘ K` focuses search |
 
@@ -63,7 +63,7 @@ Data is fetched at build time and read as static JSON at runtime, so the first p
 
 | File | Contents | When loaded |
 |---|---|---|
-| `data/list.json` | id / name / en / slug / types / gen / total, 1025 entries | First paint |
+| `data/list.json` | id / name / en / ja / slug / types / gen / total, 1025 entries | First paint |
 | `data/p/0-8.json` | Detail data split into 9 generation chunks of up to 128 entries each | On demand when opening a detail view |
 | `data/evo.json` | Evolution chains, 540 entries | When opening a detail view |
 | `data/meta.json` | Fetch timestamp and entry counts | First paint |
@@ -165,7 +165,7 @@ The live site currently uses this method. The source is the repository root on `
 2. Repository Settings → Pages → Build and deployment, choose `Deploy from a branch`, branch `main`, folder `/ (root)`.
 3. It usually goes live within a minute; check build status under Settings → Pages.
 
-Usage limits: sites are recommended to stay under 1 GB, 100 GB of bandwidth per month, and builds under 10 minutes each. The current site is about 34 MB, leaving plenty of headroom. To bind a custom domain, add a `CNAME` file at the repository root containing the domain.
+Usage limits: sites are recommended to stay under 1 GB, 100 GB of bandwidth per month, and builds under 10 minutes each. The current site is about 35 MB, leaving plenty of headroom. To bind a custom domain, add a `CNAME` file at the repository root containing the domain.
 
 ### Option 2: Nginx
 
@@ -316,9 +316,9 @@ Other behavior:
 |---|---|
 | Artwork AVIF (1025 each at 288px + 480px) | 23.7 MB |
 | Cries M4A (1025 files) | 8.6 MB |
-| Data JSON | 1.7 MB |
-| `index.html` + `styles.css` + `app.js` | 122 KB |
-| Total (excluding `.git`) | About 34 MB |
+| Data JSON | 1.8 MB |
+| `index.html` + `styles.css` + `app.js` | 157 KB |
+| Total (excluding `.git`) | About 35 MB |
 
 Only the hero artwork is preloaded on first paint; the rest lazy-loads as cards enter the viewport, and audio is requested only when you press play.
 
@@ -328,15 +328,16 @@ Base data comes from [PokéAPI](https://pokeapi.co) (`pokeapi.co/api/v2`): speci
 
 Ownership of upstream data doesn't transfer because the API is open: PokéAPI is a community-maintained public API, and its content still belongs to the Pokémon rights holders. See [NOTICE](NOTICE) for details.
 
-PokéAPI does not provide the Chinese labels used for types, stats, egg groups, growth rates, colors, habitats, and regions; the Chinese labels, along with the shorter English UI labels, are maintained in the bilingual mapping tables in `assets/app.js`. Species names, genera, and Pokédex entries already ship in both languages under `data/`.
+The type, stat, egg group, growth rate, color, habitat, and region labels shown in the UI are maintained in the trilingual mapping tables in `assets/app.js`. Species names, genera, Pokédex entries, and ability names ship in Chinese, English, and Japanese under `data/`.
 
 Data is current through the Generation 9 *Scarlet / Violet* DLC, ending at No. 1025 Pecharunt; see `data/meta.json` for the fetch timestamp. Once Generation 10 is available, rerun `npm run fetch` to update.
 
 ## Known limitations
 
 - The iOS mute switch silences web `<audio>`; this is system behavior. Fully avoiding it requires decoding and playing through the Web Audio API.
-- Evolution conditions are built from `evolution_details`. In Chinese mode, items, moves, and locations not covered by the mapping table fall back to English slugs; in English mode, names are derived from the slugs.
-- English ability names are generated by title-casing the PokéAPI ability slugs (for example `lightning-rod` → `Lightning Rod`), not fetched as a separate localized list.
+- Evolution conditions are built from `evolution_details`. In Chinese and Japanese modes, items, moves, and locations not covered by the mapping table fall back to English (title-cased from the slug); in English mode, names are derived from the slugs too.
+- English ability names are generated by title-casing the PokéAPI ability slugs (for example `lightning-rod` → `Lightning Rod`), not fetched as a separate localized list; Chinese and Japanese ability names come from PokéAPI's localized names.
+- Four species (No. 909, 922, 944, 997) have no Japanese Pokédex entry in PokéAPI yet; the Japanese UI falls back to the English text and labels it "EN · 日本語訳なし".
 - Only default forms are included; regional forms, Mega Evolutions, Gigantamax, and similar variants (~326) are not included.
 - Move lists and ability effect text are not included.
 - There is no account system; favorites live only in the current browser.

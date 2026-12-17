@@ -74,7 +74,7 @@ const VERSION_RANK = [
   'omega-ruby', 'alpha-sapphire', 'x', 'y', 'black-2', 'white-2', 'black', 'white',
 ];
 
-function latestFlavor(entries, lang) {
+function latestFlavor(entries, lang, joiner = ' ') {
   const list = entries.filter((e) => e.language?.name === lang);
   if (!list.length) return null;
   list.sort((a, b) => {
@@ -82,7 +82,7 @@ function latestFlavor(entries, lang) {
     const rb = VERSION_RANK.indexOf(b.version?.name);
     return (ra === -1 ? 99 : ra) - (rb === -1 ? 99 : rb);
   });
-  return list[0].flavor_text.replace(/[\n\f\r]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  return list[0].flavor_text.replace(/[\n\f\r]+/g, joiner).replace(/\s{2,}/g, ' ').trim();
 }
 
 const CHAIN_CACHE = new Map();
@@ -147,8 +147,11 @@ await pool(speciesRows, async (row, i) => {
     nameEn: pick(s.names, 'en') || s.name,
     genusZh: pick(s.genera, 'zh-hans', 'genus') || pick(s.genera, 'zh-hant', 'genus') || null,
     genusEn: s.genera.find((g) => g.language.name === 'en')?.genus || null,
+    genusJa: pick(s.genera, 'ja', 'genus') || pick(s.genera, 'ja-hrkt', 'genus') || null,
     flavorZh: latestFlavor(s.flavor_text_entries, 'zh-hans') || latestFlavor(s.flavor_text_entries, 'zh-hant'),
     flavorEn: latestFlavor(s.flavor_text_entries, 'en'),
+    // 日语原文用全角空格分词，行间换行直接拼接更自然
+    flavorJa: latestFlavor(s.flavor_text_entries, 'ja', '') || latestFlavor(s.flavor_text_entries, 'ja-hrkt', ''),
     color: s.color?.name || null,
     gen: Number(s.generation.url.split('/').filter(Boolean).pop()),
     legendary: s.is_legendary,
@@ -183,16 +186,19 @@ await pool(speciesData, async (s, i) => {
   };
 }, CONCURRENCY, '战斗');
 
-// ---------- 4. 特性中文名 ----------
+// ---------- 4. 特性名称（中/日） ----------
 const abilitySlugs = [...new Set(mons.flatMap((m) => m.abilities.map((a) => a.slug)))];
 console.log(`[4/6] 抓取 ${abilitySlugs.length} 个特性名称…`);
 const abilityZh = new Map();
+const abilityJa = new Map();
 await pool(abilitySlugs, async (slug) => {
   try {
     const a = await getJSON(`${API}/ability/${slug}`);
     abilityZh.set(slug, pick(a.names, 'zh-hans') || pick(a.names, 'zh-hant') || null);
+    abilityJa.set(slug, pick(a.names, 'ja') || pick(a.names, 'ja-hrkt') || null);
   } catch {
     abilityZh.set(slug, null);
+    abilityJa.set(slug, null);
   }
 }, CONCURRENCY, '特性');
 
@@ -228,6 +234,7 @@ const list = valid.map(({ s, m }) => {
     id: s.id,
     name: s.nameZh,
     en: s.nameEn,
+    ja: s.nameJa,
     slug: s.slug,
     types: m.types,
     gen: s.gen,
@@ -247,8 +254,10 @@ const full = valid.map(({ s, m }) => {
     slug: s.slug,
     genusZh: s.genusZh,
     genusEn: s.genusEn,
+    genusJa: s.genusJa,
     flavorZh: s.flavorZh,
     flavorEn: s.flavorEn,
+    flavorJa: s.flavorJa,
     types: m.types,
     stats,
     total: stats.reduce((a, b) => a + b.v, 0),
@@ -256,7 +265,12 @@ const full = valid.map(({ s, m }) => {
     weight: m.weight,
     abilities: m.abilities
       .sort((a, b) => a.slot - b.slot)
-      .map((a) => ({ slug: a.slug, name: abilityZh.get(a.slug) || a.slug.replace(/-/g, ' '), hidden: a.hidden })),
+      .map((a) => ({
+        slug: a.slug,
+        name: abilityZh.get(a.slug) || a.slug.replace(/-/g, ' '),
+        nameJa: abilityJa.get(a.slug) || null,
+        hidden: a.hidden,
+      })),
     baseExp: m.baseExp,
     gen: s.gen,
     color: s.color,
