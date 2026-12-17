@@ -348,7 +348,7 @@ const I18N = {
     searchAria: '名前・番号・タイプでポケモンを検索',
     themeToLight: 'ライトテーマに切り替え',
     themeToDark: 'ダークテーマに切り替え',
-    langLabel: '中文',
+    langLabel: 'ZH',
     langTitle: '中国語に切り替え',
     randomTitle: 'ランダムに1匹表示',
     random: '乱択',
