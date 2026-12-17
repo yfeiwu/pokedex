@@ -15,8 +15,8 @@ The interface follows a Liquid Glass style: translucent glass layers over slowly
 - Deployment: pure static files. Any host that can serve HTML will do; no Node.js runtime required.
 
 <p align="center">
-  <a href="docs/preview.jpg" title="View original image (1600×758)">
-    <img src="docs/preview.jpg" alt="Pokémon National Pokédex landing screen: glassmorphism cards, Pikachu detail panel, type and generation filters" width="1200">
+  <a href="docs/preview-en.jpg" title="View original image (1600×758)">
+    <img src="docs/preview-en.jpg" alt="Pokémon National Pokédex landing screen: glassmorphism cards, Pikachu detail panel, type and generation filters" width="1200">
   </a>
 </p>
 
@@ -96,7 +96,9 @@ pokedex/
 ├── docs/
 │   ├── README.zh-CN.md     # Chinese README
 │   ├── README.ja.md        # Japanese README
-│   └── preview.jpg         # README preview image, not referenced by the site at runtime
+│   ├── preview-en.jpg      # README preview image, English UI (1600×758)
+│   ├── preview-zh-CN.jpg   # README preview image, Chinese UI
+│   └── preview-ja.jpg      # README preview image, Japanese UI
 └── scripts/
     ├── fetch.mjs           # Fetches PokéAPI, generates data/*.json
     └── images.mjs          # Downloads official artwork, crops, resizes, converts to AVIF

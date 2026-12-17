@@ -15,8 +15,8 @@ UI は Liquid Glass スタイル：半透明のガラス層がゆっくり漂う
 - 配布形態：完全な静的ファイル。HTML を配信できる場所ならどこにでも置け、Node ランタイムは不要
 
 <p align="center">
-  <a href="preview.jpg" title="元画像を表示（1600×758）">
-    <img src="preview.jpg" alt="ポケモン全国図鑑のファーストビュー：ガラス調のカード、ピカチュウの詳細パネル、タイプと世代のフィルター" width="1200">
+  <a href="preview-ja.jpg" title="元画像を表示（1600×758）">
+    <img src="preview-ja.jpg" alt="ポケモン全国図鑑のファーストビュー：ガラス調のカード、ピカチュウの詳細パネル、タイプと世代のフィルター" width="1200">
   </a>
 </p>
 
@@ -96,7 +96,9 @@ pokedex/
 ├── docs/
 │   ├── README.zh-CN.md     # 中国語版 README
 │   ├── README.ja.md        # 日本語版 README（このファイル）
-│   └── preview.jpg         # README 用のプレビュー画像。サイト実行時は参照しない
+│   ├── preview-en.jpg      # 英語 UI の README 用プレビュー画像（1600×758）
+│   ├── preview-zh-CN.jpg   # 中国語 UI の README 用プレビュー画像
+│   └── preview-ja.jpg      # 日本語 UI の README 用プレビュー画像
 └── scripts/
     ├── fetch.mjs           # PokéAPI から取得し data/*.json を生成
     └── images.mjs          # 公式アートワークを取得・切り抜き・リサイズし AVIF に変換

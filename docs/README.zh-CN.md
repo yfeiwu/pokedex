@@ -15,8 +15,8 @@
 - 部署形态：纯静态文件，任何能托管 HTML 的地方都能放，不需要 Node 运行时
 
 <p align="center">
-  <a href="preview.jpg" title="查看原图（1600×758）">
-    <img src="preview.jpg" alt="宝可梦全国图鉴首屏：玻璃拟态卡片、皮卡丘详情面板，以及属性与世代筛选条" width="1200">
+  <a href="preview-zh-CN.jpg" title="查看原图（1600×758）">
+    <img src="preview-zh-CN.jpg" alt="宝可梦全国图鉴首屏：玻璃拟态卡片、皮卡丘详情面板，以及属性与世代筛选条" width="1200">
   </a>
 </p>
 
@@ -96,7 +96,9 @@ pokedex/
 ├── docs/
 │   ├── README.zh-CN.md     # 中文说明（本文件）
 │   ├── README.ja.md        # 日文说明
-│   └── preview.jpg         # README 首屏预览图，站点运行时不引用
+│   ├── preview-en.jpg      # 英文界面 README 首屏预览图（1600×758）
+│   ├── preview-zh-CN.jpg   # 中文界面 README 首屏预览图
+│   └── preview-ja.jpg      # 日文界面 README 首屏预览图
 └── scripts/
     ├── fetch.mjs           # 抓取 PokéAPI，生成 data/*.json
     └── images.mjs          # 下载官方立绘、裁剪、缩放、转 AVIF
