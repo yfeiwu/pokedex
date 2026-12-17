@@ -72,6 +72,7 @@ Data is fetched at build time and read as static JSON at runtime, so the first p
 
 - Artwork is AVIF in two sizes: 288px (list) and 480px (detail), lazy-loaded as cards enter the viewport.
 - Cries are uniformly AAC-LC / M4A: iOS Safari doesn't support Ogg, and this is the only single format that covers both iOS and desktop. Opus sounds better at the same bitrate, but it isn't an option here.
+- Fonts: Chinese and English use system fonts; the Japanese UI additionally loads a bundled Noto Sans JP subset (`assets/fonts/NotoSansJP.woff2`, about 549 KB, OFL-1.1), requested only in Japanese mode.
 
 ## Project structure
 
@@ -88,6 +89,7 @@ pokedex/
 ├── assets/
 │   ├── styles.css          # Styles; themes driven by CSS variables
 │   ├── app.js              # All interaction logic
+│   ├── fonts/              # Japanese font: Noto Sans JP subset + OFL license (loaded in Japanese mode only)
 │   ├── img/t/              # Artwork 288px AVIF, 1025 files
 │   ├── img/f/              # Artwork 480px AVIF, 1025 files
 │   └── cries/              # Cries M4A, 1025 files
@@ -201,8 +203,8 @@ server {
         add_header Cache-Control "public, max-age=604800";
     }
 
-    # Image and audio filenames carry no version; after updates, rename or purge the CDN
-    location ~* \.(avif|m4a|png|webp|svg)$ {
+    # Image, audio, and font filenames carry no version; after updates, rename or purge the CDN
+    location ~* \.(avif|m4a|png|webp|svg|woff2)$ {
         add_header Cache-Control "public, max-age=2592000";
         add_header Accept-Ranges bytes;
     }
@@ -280,6 +282,7 @@ A CDN is an acceleration layer on top of any of the above origins (an object sto
 | `/index.html` | `no-cache` | gzip/br | Updates take effect immediately |
 | `/assets/*.css`, `/assets/app.js` | `public, max-age=604800` | gzip/br | A `?v=` version is incremented in HTML, so this can be longer |
 | `/assets/img/**`, `/assets/cries/**` | `public, max-age=2592000` | None | Filenames carry no version; after updates, rename or purge the CDN |
+| `/assets/fonts/**` | `public, max-age=2592000` | None | woff2 is already compressed; loaded only in the Japanese UI and versioned via `?v=` in CSS |
 | `/data/*.json` | `public, max-age=3600` | gzip/br | Data updates take effect within 1 hour |
 
 ## Rebuilding data
@@ -317,7 +320,8 @@ Other behavior:
 | Artwork AVIF (1025 each at 288px + 480px) | 23.7 MB |
 | Cries M4A (1025 files) | 8.6 MB |
 | Data JSON | 1.8 MB |
-| `index.html` + `styles.css` + `app.js` | 157 KB |
+| `index.html` + `styles.css` + `app.js` | 158 KB |
+| Japanese font subset in `assets/fonts/` (woff2 + OFL license) | 553 KB |
 | Total (excluding `.git`) | About 35 MB |
 
 Only the hero artwork is preloaded on first paint; the rest lazy-loads as cards enter the viewport, and audio is requested only when you press play.

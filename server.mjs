@@ -17,6 +17,7 @@ const MIME = {
   '.avif': 'image/avif',
   '.png': 'image/png',
   '.m4a': 'audio/mp4',
+  '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
 };

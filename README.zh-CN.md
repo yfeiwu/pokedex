@@ -72,6 +72,7 @@
 
 - 立绘用 AVIF，两套尺寸：288px（列表）、480px（详情），随卡片进入视口懒加载。
 - 叫声统一 AAC-LC / M4A：iOS Safari 不支持 Ogg，这是唯一同时覆盖 iOS 与桌面端的单格式方案。同等码率下 Opus 质量更好，但用不上。
+- 字体：中英文界面使用系统字体；日语界面额外加载随仓库自带的 Noto Sans JP 子集（`assets/fonts/NotoSansJP.woff2`，约 549 KB，OFL-1.1），仅日语模式请求。
 
 ## 目录结构
 
@@ -88,6 +89,7 @@ pokedex/
 ├── assets/
 │   ├── styles.css          # 样式，主题由 CSS 变量驱动
 │   ├── app.js              # 全部交互逻辑
+│   ├── fonts/              # 日语字体 Noto Sans JP 子集与 OFL 许可（仅日语界面加载）
 │   ├── img/t/              # 立绘 288px AVIF，1025 张
 │   ├── img/f/              # 立绘 480px AVIF，1025 张
 │   └── cries/              # 叫声 M4A，1025 条
@@ -201,8 +203,8 @@ server {
         add_header Cache-Control "public, max-age=604800";
     }
 
-    # 图片与音频文件名不含版本号，长缓存后更新内容需改名或刷 CDN
-    location ~* \.(avif|m4a|png|webp|svg)$ {
+    # 图片、音频与字体文件名不含版本号，长缓存后更新内容需改名或刷 CDN
+    location ~* \.(avif|m4a|png|webp|svg|woff2)$ {
         add_header Cache-Control "public, max-age=2592000";
         add_header Accept-Ranges bytes;
     }
@@ -280,6 +282,7 @@ CDN 是加速层，回源目标为上面任一方式（对象存储域名、Ngin
 | `/index.html` | `no-cache` | gzip/br | 改版即时生效 |
 | `/assets/*.css`、`/assets/app.js` | `public, max-age=604800` | gzip/br | HTML 中以 `?v=` 递增版本号，可更长 |
 | `/assets/img/**`、`/assets/cries/**` | `public, max-age=2592000` | 不压缩 | 文件名不含版本号，内容更新需改名或刷 CDN |
+| `/assets/fonts/**` | `public, max-age=2592000` | 不压缩 | woff2 已压缩；仅在日语界面按需加载，URL 带 `?v=` 便于更新 |
 | `/data/*.json` | `public, max-age=3600` | gzip/br | 数据更新后 1 小时内生效 |
 
 ## 数据重建
@@ -317,7 +320,8 @@ POKEDEX_PROXY=http://127.0.0.1:1080 npm run fetch     # 指定代理
 | 立绘 AVIF（288px + 480px 各 1025 张） | 23.7 MB |
 | 叫声 M4A（1025 条） | 8.6 MB |
 | 数据 JSON | 1.8 MB |
-| `index.html` + `styles.css` + `app.js` | 157 KB |
+| `index.html` + `styles.css` + `app.js` | 158 KB |
+| 日语字体子集 `assets/fonts/`（woff2 + OFL 许可） | 553 KB |
 | 合计（不含 `.git`） | 约 35 MB |
 
 首屏只预载主视觉那一张立绘，其余随卡片进入视口懒加载；音频在点击播放时才请求。
