@@ -1,6 +1,6 @@
 # Pokémon National Pokédex
 
-**English** | [简体中文](README.zh-CN.md)
+**English** | [简体中文](docs/README.zh-CN.md) | [日本語](docs/README.ja.md)
 
 [![Live demo](https://img.shields.io/badge/demo-yfeiwu.github.io%2Fpokedex-3C5A99?style=flat-square)](https://yfeiwu.github.io/pokedex/)
 ![Stack](https://img.shields.io/badge/stack-vanilla%20JS%20%C2%B7%20no%20build-6B7A90?style=flat-square)
@@ -80,7 +80,6 @@ Data is fetched at build time and read as static JSON at runtime, so the first p
 pokedex/
 ├── index.html              # Single-page entry
 ├── README.md               # English README (GitHub default)
-├── README.zh-CN.md         # Chinese README
 ├── server.mjs              # Local preview server (MIME, gzip, cache headers), zero dependencies
 ├── package.json            # npm scripts only; preview requires no packages
 ├── .nojekyll               # Disables Jekyll processing on GitHub Pages
@@ -95,6 +94,8 @@ pokedex/
 │   └── cries/              # Cries M4A, 1025 files
 ├── data/                   # JSON read at runtime, see the table above
 ├── docs/
+│   ├── README.zh-CN.md     # Chinese README
+│   ├── README.ja.md        # Japanese README
 │   └── preview.jpg         # README preview image, not referenced by the site at runtime
 └── scripts/
     ├── fetch.mjs           # Fetches PokéAPI, generates data/*.json

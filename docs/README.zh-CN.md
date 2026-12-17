@@ -1,6 +1,6 @@
 # 宝可梦全国图鉴
 
-**简体中文** | [English](README.md)
+**简体中文** | [English](../README.md) | [日本語](README.ja.md)
 
 [![在线演示](https://img.shields.io/badge/demo-yfeiwu.github.io%2Fpokedex-3C5A99?style=flat-square)](https://yfeiwu.github.io/pokedex/)
 ![技术栈](https://img.shields.io/badge/stack-vanilla%20JS%20%C2%B7%20no%20build-6B7A90?style=flat-square)
@@ -15,8 +15,8 @@
 - 部署形态：纯静态文件，任何能托管 HTML 的地方都能放，不需要 Node 运行时
 
 <p align="center">
-  <a href="docs/preview.jpg" title="查看原图（1600×758）">
-    <img src="docs/preview.jpg" alt="宝可梦全国图鉴首屏：玻璃拟态卡片、皮卡丘详情面板，以及属性与世代筛选条" width="1200">
+  <a href="preview.jpg" title="查看原图（1600×758）">
+    <img src="preview.jpg" alt="宝可梦全国图鉴首屏：玻璃拟态卡片、皮卡丘详情面板，以及属性与世代筛选条" width="1200">
   </a>
 </p>
 
@@ -80,7 +80,6 @@
 pokedex/
 ├── index.html              # 单页入口
 ├── README.md               # 英文说明（GitHub 默认展示）
-├── README.zh-CN.md         # 中文说明（本文件）
 ├── server.mjs              # 本地预览服务器（MIME、gzip、缓存头），零依赖
 ├── package.json            # 仅提供 npm 脚本，预览不依赖任何包
 ├── .nojekyll               # 关闭 GitHub Pages 的 Jekyll 处理
@@ -95,6 +94,8 @@ pokedex/
 │   └── cries/              # 叫声 M4A，1025 条
 ├── data/                   # 运行时读取的 JSON，见上表
 ├── docs/
+│   ├── README.zh-CN.md     # 中文说明（本文件）
+│   ├── README.ja.md        # 日文说明
 │   └── preview.jpg         # README 首屏预览图，站点运行时不引用
 └── scripts/
     ├── fetch.mjs           # 抓取 PokéAPI，生成 data/*.json
@@ -330,7 +331,7 @@ POKEDEX_PROXY=http://127.0.0.1:1080 npm run fetch     # 指定代理
 
 基础数据来自 [PokéAPI](https://pokeapi.co)（`pokeapi.co/api/v2`）：物种、属性、种族值、特性、蛋组、图鉴描述、进化链。立绘取自 pokemon.com 官方美术图（`assets.pokemon.com`），本地裁剪后转码。叫声来自 PokéAPI 的 cries 仓库，转成 AAC-LC。
 
-上游数据的所有权不因接口开放而转移：PokéAPI 是社区维护的公开接口，其内容仍属宝可梦系列权利人，详见 [NOTICE](NOTICE)。
+上游数据的所有权不因接口开放而转移：PokéAPI 是社区维护的公开接口，其内容仍属宝可梦系列权利人，详见 [NOTICE](../NOTICE)。
 
 界面使用的属性、种族值、蛋组、成长速度、颜色、栖息地、地区等标签统一维护在 `assets/app.js` 的三语映射表中；物种名、分类、图鉴描述与特性名在 `data/` 中已同时保存中文、英文、日文三套字段。
 
@@ -365,13 +366,13 @@ POKEDEX_PROXY=http://127.0.0.1:1080 npm run fetch     # 指定代理
 
 | 范围 | 内容 | 授权 |
 |---|---|---|
-| 代码 | `index.html`、`assets/styles.css`、`assets/app.js`、`server.mjs`、`scripts/**` | MIT，见 [LICENSE](LICENSE) |
-| 素材 | `assets/img/**`、`assets/cries/**` | 不适用 MIT，版权归权利人，见 [NOTICE](NOTICE) |
-| 数据 | `data/**`（含由上游整理的 JSON） | 不适用 MIT，同素材处理，见 [NOTICE](NOTICE) |
+| 代码 | `index.html`、`assets/styles.css`、`assets/app.js`、`server.mjs`、`scripts/**` | MIT，见 [LICENSE](../LICENSE) |
+| 素材 | `assets/img/**`、`assets/cries/**` | 不适用 MIT，版权归权利人，见 [NOTICE](../NOTICE) |
+| 数据 | `data/**`（含由上游整理的 JSON） | 不适用 MIT，同素材处理，见 [NOTICE](../NOTICE) |
 
 MIT 允许自由使用、修改、再分发代码，只需保留版权声明与许可全文；但**不能**把立绘、叫声、图鉴数据当作 MIT 内容再分发。
 
-仓库不含第三方运行时代码，因此在 MIT 之外无需附带其他开源许可；构建期依赖 sharp（Apache-2.0）与 undici（MIT）不随仓库分发，明细见 [NOTICE](NOTICE#第三方代码)。
+仓库不含第三方运行时代码，因此在 MIT 之外无需附带其他开源许可；构建期依赖 sharp（Apache-2.0）与 undici（MIT）不随仓库分发，明细见 [NOTICE](../NOTICE#第三方代码)。
 
 各源文件（`index.html`、`assets/styles.css`、`assets/app.js`、`server.mjs`、`scripts/*.mjs`）首部均带 `SPDX-License-Identifier: MIT` 与版权行，便于机器识别与二次分发时保留声明。
 
