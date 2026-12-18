@@ -58,6 +58,15 @@ const STATS = {
   'special-defense': { zh: '特防', en: 'Sp. Def', ja: 'とくぼう' },
   speed: { zh: '速度', en: 'Speed', ja: 'すばやさ' },
 };
+const STATS_SHORT = {
+  hp: { zh: 'HP', en: 'HP', ja: 'HP' },
+  attack: { zh: '攻击', en: 'Atk', ja: '攻撃' },
+  defense: { zh: '防御', en: 'Def', ja: '防御' },
+  'special-attack': { zh: '特攻', en: 'SpA', ja: '特攻' },
+  'special-defense': { zh: '特防', en: 'SpD', ja: '特防' },
+  speed: { zh: '速度', en: 'Spe', ja: '素早さ' },
+};
+const STAT_MAX = 180;
 const GROWTH = {
   slow: { zh: '慢', en: 'Slow', ja: '遅い' },
   medium: { zh: '中等', en: 'Medium', ja: 'ふつう' },
@@ -1137,10 +1146,54 @@ function sexIco(kind) {
     : '<svg class="g-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.9" r="5"/><path d="M12 14v6.8"/><path d="M9.1 18.1h5.8"/></svg>';
 }
 
+/* 种族值雷达图：六边形，顶角为 HP，顺时针依次为攻击、防御、特攻、特防、速度 */
+function radarSvg(p) {
+  const cx = 110, cy = 110, R = 64, LR = 86;
+  const n = p.stats.length || 6;
+  const angle = (i) => (-90 + i * (360 / n)) * Math.PI / 180;
+  const point = (i, r) => {
+    const a = angle(i);
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  };
+  const poly = (r) => p.stats
+    .map((_, i) => point(i, r).map((v) => v.toFixed(2)).join(','))
+    .join(' ');
+  const rings = [1, 2 / 3, 1 / 3]
+    .map((f, i) => `<polygon class="radar-ring${i === 0 ? ' is-outer' : ''}" points="${poly(R * f)}"/>`)
+    .join('');
+  const spokes = p.stats.map((_, i) => {
+    const [x, y] = point(i, R);
+    return `<line class="radar-spoke" x1="${cx}" y1="${cy}" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}"/>`;
+  }).join('');
+  const ratios = p.stats.map((s) => Math.max(0, Math.min(s.v, STAT_MAX)) / STAT_MAX);
+  const area = ratios.map((v, i) => point(i, R * v).map((x) => x.toFixed(2)).join(',')).join(' ');
+  const dots = ratios.map((v, i) => {
+    const [x, y] = point(i, R * v);
+    return `<circle class="radar-dot" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="2.3"/>`;
+  }).join('');
+  const labels = p.stats.map((s, i) => {
+    const [x, y] = point(i, LR);
+    const cos = Math.cos(angle(i));
+    const anchor = Math.abs(cos) < 0.2 ? 'middle' : cos > 0 ? 'start' : 'end';
+    const dx = anchor === 'start' ? 1.5 : anchor === 'end' ? -1.5 : 0;
+    const label = STATS_SHORT[s.k]?.[lang] || STATS[s.k]?.[lang] || s.k;
+    return `<text class="radar-label" x="${(x + dx).toFixed(2)}" y="${y.toFixed(2)}" dy="0.35em" text-anchor="${anchor}">${label}</text>`;
+  }).join('');
+  const summary = p.stats.map((s) => `${STATS[s.k]?.[lang] || s.k} ${s.v}`).join(' · ');
+  return `<svg class="radar" viewBox="0 0 220 220" role="img" aria-label="${t('baseStatsHead')}: ${summary}">
+      <g class="radar-grid">${rings}${spokes}</g>
+      <g class="radar-shape">
+        <polygon class="radar-area" points="${area}"/>
+        ${dots}
+      </g>
+      <g class="radar-labels" aria-hidden="true">${labels}</g>
+    </svg>`;
+}
+
 function detailHtml(p) {
   const tc = typeColor(p.types[0]);
   const evo = evoData && p.chainId ? evoData[p.chainId] : null;
-  const maxStat = 180;
+  const maxStat = STAT_MAX;
 
   const statsHtml = p.stats.map((s) => `
     <div class="stat-row">
@@ -1244,7 +1297,10 @@ function detailHtml(p) {
       <h3>${t('baseStatsHead')}</h3>
       <span class="hint">${t('totalHint')} <b>${p.total}</b></span>
     </div>
-    <div class="stat-rows">${statsHtml}</div>
+    <div class="stats-layout">
+      <div class="stat-rows">${statsHtml}</div>
+      <div class="stat-radar">${radarSvg(p)}</div>
+    </div>
   </section>
 
   <section class="detail-section">
