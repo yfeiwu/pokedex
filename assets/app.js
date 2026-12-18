@@ -996,6 +996,15 @@ function initStats() {
 }
 
 /* ---------- 详情 ---------- */
+/* 滚动时把名字与叫声按钮吸附在抽屉顶部 */
+function syncDetailSticky() {
+  const title = el.drawerScroll.querySelector('.detail-title');
+  const hero = el.drawerScroll.querySelector('.detail-hero');
+  if (!title || !hero) return;
+  // sticky 元素的 offsetTop 会随吸附位置变化，改用头部高度作为阈值
+  title.classList.toggle('is-stuck', el.drawerScroll.scrollTop > hero.offsetHeight);
+}
+
 async function loadBucket(id) {
   const b = Math.floor((id - 1) / 128);
   if (!bucketCache.has(b)) {
@@ -1028,6 +1037,7 @@ async function openDetail(id, push = true) {
   el.drawer.hidden = false;  el.scrim.hidden = false;
   el.drawerScroll.innerHTML = detailHtml(p);
   el.drawerScroll.scrollTop = 0;
+  syncDetailSticky();
 
   requestAnimationFrame(() => requestAnimationFrame(() => {
     el.drawer.classList.add('show');
@@ -1277,6 +1287,9 @@ function detailHtml(p) {
       <h2 id="dName">${primaryName}</h2>
       ${cryButton(p.id)}
     </div>
+  </div>
+
+  <div class="detail-meta" style="--tc:${tc}">
     <div class="detail-sub">
       <span class="detail-en">${secondaryName}</span>
       <span class="detail-sep"></span>
@@ -1614,6 +1627,15 @@ el.heroPanel.addEventListener('click', (e) => {
 el.scrim.addEventListener('click', () => closeDetail());
 $('#closeBtn').addEventListener('click', () => closeDetail());
 
+let stickyRaf = 0;
+el.drawerScroll.addEventListener('scroll', () => {
+  if (stickyRaf) return;
+  stickyRaf = requestAnimationFrame(() => {
+    stickyRaf = 0;
+    syncDetailSticky();
+  });
+}, { passive: true });
+
 el.drawerScroll.addEventListener('click', (e) => {
   const cry = e.target.closest('[data-cry]');
   if (cry) {
@@ -1737,6 +1759,7 @@ function applyLanguage() {
       el.drawerScroll.innerHTML = detailHtml(state.detailP);
       requestAnimationFrame(() => {
         $$('.bar i', el.drawerScroll).forEach((bar) => { bar.style.width = bar.dataset.w + '%'; });
+        syncDetailSticky();
       });
     }
     setHero(state.heroId);
