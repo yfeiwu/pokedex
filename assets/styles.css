@@ -36,8 +36,8 @@
   --heavy-bg: linear-gradient(160deg, rgba(255, 255, 255, .66) 0%, rgba(255, 255, 255, .44) 48%, rgba(255, 255, 255, .36) 100%);
   /* 移动端顶栏抽屉：面板嵌在顶栏内，无法再借用页面级模糊，改用更实的底色保证可读 */
   --menu-bg: linear-gradient(160deg, rgba(255, 255, 255, .99) 0%, rgba(243, 246, 253, .985) 100%);
-  /* 详情页吸顶标题：抽屉内嵌套模糊不生效，用近不透明底色 */
-  --sticky-bg: rgba(251, 252, 255, .96);
+  /* 详情页吸顶标题：抽屉内嵌套模糊不生效，用不透明底色避免内容透出 */
+  --sticky-bg: rgb(251, 252, 255);
   --sticky-shadow: 0 1px 0 rgba(19, 28, 52, .08), 0 16px 26px -22px rgba(19, 28, 52, .55);
   --heavy-edge: linear-gradient(146deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, .6) 15%, rgba(255, 255, 255, .08) 42%, rgba(255, 255, 255, .18) 60%, rgba(255, 255, 255, .75) 86%, rgba(255, 255, 255, 1) 100%);
   --heavy-shadow:
@@ -1363,7 +1363,7 @@ html[lang="en"] .chip { padding: 0 9px; }
 /* 详情头部 */
 .detail-hero {
   position: relative;
-  padding: 26px 26px 6px;
+  padding: 26px 26px 2px;
   overflow: hidden;
   isolation: isolate;
 }
@@ -1427,7 +1427,7 @@ html[lang="en"] .chip { padding: 0 9px; }
   position: sticky;
   top: 0;
   z-index: 8;
-  padding: 12px 64px 8px 26px;
+  padding: 16px 64px 14px 26px;
   background-color: transparent;
   transition: background-color .25s var(--ease-out), box-shadow .25s var(--ease-out);
 }
@@ -1919,7 +1919,7 @@ html[lang="en"] .chip { padding: 0 9px; }
   .info-grid { grid-template-columns: 1fr 1fr; }
   .stats-layout { grid-template-columns: minmax(0, 1fr) clamp(108px, 34vw, 220px); gap: 14px; }
   .detail-section, .detail-meta { padding-left: 18px; padding-right: 18px; }
-  .detail-title { padding-left: 18px; padding-right: 64px; }
+  .detail-title { padding: 14px 64px 12px 18px; }
   .flavor { margin-left: 18px; margin-right: 18px; }
   .detail-hero { padding-left: 18px; padding-right: 18px; }
   .detail-nav { padding-left: 18px; padding-right: 18px; }
@@ -2118,7 +2118,7 @@ html[lang="en"] .chip { padding: 0 9px; }
 
   --heavy-bg: linear-gradient(160deg, rgba(27, 33, 47, .80) 0%, rgba(18, 23, 34, .74) 48%, rgba(13, 17, 26, .80) 100%);
   --menu-bg: linear-gradient(160deg, rgba(27, 33, 49, .99) 0%, rgba(13, 17, 26, .985) 100%);
-  --sticky-bg: rgba(17, 22, 33, .96);
+  --sticky-bg: rgb(17, 22, 33);
   --sticky-shadow: 0 1px 0 rgba(255, 255, 255, .09), 0 16px 26px -22px rgba(0, 0, 0, .95);
   --heavy-edge: linear-gradient(146deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .3) 15%, rgba(255, 255, 255, .05) 42%, rgba(255, 255, 255, .10) 60%, rgba(255, 255, 255, .34) 86%, rgba(255, 255, 255, .5) 100%);
   --heavy-shadow:
@@ -2713,4 +2713,9 @@ html[lang="en"] .chip { padding: 0 9px; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-panel.is-flip { animation: none; }
+}
+
+/* 超窄屏：长名字（Crabominable、ボルケニオン）加叫声按钮会超出一行，按宽度收字号保持单行 */
+@media (max-width: 350px) {
+  .detail-title h2 { font-size: clamp(21px, 6.8vw, 27px); }
 }
