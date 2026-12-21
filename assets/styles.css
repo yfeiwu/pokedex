@@ -493,8 +493,31 @@ svg.ico { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; strok
 /* 桌面顶栏：窄宽度随语言切换不变，按钮尺寸保持稳定 */
 @media (min-width: 721px) {
   .lang-btn { min-width: 72px; justify-content: center; }
-  .nav-random { min-width: 84px; justify-content: center; }
-  .nav-fav { min-width: 112px; justify-content: center; }
+  .nav-random { width: 84px; padding: 0; justify-content: center; }
+  /* 收藏按钮与随机按钮等宽；计数改为右上角角标，不再占用按钮内横向空间 */
+  .nav-fav { position: relative; width: 84px; padding: 0; justify-content: center; }
+  .nav-fav .counter {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    display: grid;
+    place-items: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 9px;
+    font-size: 10px;
+    line-height: 1;
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 2px 5px -1px rgba(19, 28, 52, .35);
+  }
+  [data-theme="dark"] .nav-fav .counter {
+    color: #0c1120;
+    box-shadow: 0 2px 5px -1px rgba(0, 0, 0, .6);
+  }
+  .nav-fav.is-empty .counter { display: none; }
+  .ghost-btn.nav-fav[aria-pressed="true"] .counter { background: #fff; color: var(--accent); }
 }
 
 /* 抽屉内的行标签与状态值：桌面端不显示，移动端展开后由 .topnav 覆盖 */

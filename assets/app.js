@@ -923,6 +923,7 @@ function toggleFav(id, btn) {
 }
 function syncFavCount() {
   el.favCount.textContent = state.favs.size;
+  el.favBtn.classList.toggle('is-empty', state.favs.size === 0);
   el.favBtn.setAttribute('aria-pressed', String(state.favOnly));
 }
 
