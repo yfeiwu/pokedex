@@ -41,7 +41,7 @@ The interface follows a Liquid Glass style: translucent glass layers over slowly
 | Search | Fuzzy matching across Chinese, English, and Japanese names, number (`25` or `#25`), and type names in any of the three languages |
 | Filters | Multi-select types and generations, stackable with "favorites only"; type badges on cards are clickable filters |
 | Sorting | By number / base stat total / name, ascending or descending |
-| Detail view | Six base stats with bars and a radar chart, defensive type matchups (4× / 2× / 1 / ½× / ¼× / 0×), evolution chain, Pokédex entries, cry |
+| Detail view | Six base stats with bars and a radar chart, defensive type matchups (4× / 2× / 1 / 0.5× / 0.25× / 0×), evolution chain, Pokédex entries, cry |
 | Random | A "Random" entry on the hero and in the top bar |
 | Deep links | `#25` opens the detail view directly; one-click copy link; browser back/forward works |
 | Local preferences | Favorites, theme, and interface language are stored in `localStorage` |
