@@ -237,8 +237,8 @@ const I18N = {
     toastCopied: '链接已复制',
     mu4: '受到 4 倍伤害',
     mu2: '受到 2 倍伤害',
-    muHalf: '受到 1/2 伤害',
-    muQuarter: '受到 1/4 伤害',
+    muHalf: '受到 0.5 倍伤害',
+    muQuarter: '受到 0.25 倍伤害',
     muZero: '完全免疫',
   },
   en: {
@@ -345,8 +345,8 @@ const I18N = {
     toastCopied: 'Link copied',
     mu4: 'Takes 4× damage',
     mu2: 'Takes 2× damage',
-    muHalf: 'Takes 1/2× damage',
-    muQuarter: 'Takes 1/4× damage',
+    muHalf: 'Takes 0.5× damage',
+    muQuarter: 'Takes 0.25× damage',
     muZero: 'Immune (0× damage)',
   },
   ja: {
@@ -453,8 +453,8 @@ const I18N = {
     toastCopied: 'リンクをコピーしました',
     mu4: '4倍のダメージを受ける',
     mu2: '2倍のダメージを受ける',
-    muHalf: '1/2倍のダメージを受ける',
-    muQuarter: '1/4倍のダメージを受ける',
+    muHalf: '0.5倍のダメージを受ける',
+    muQuarter: '0.25倍のダメージを受ける',
     muZero: 'ダメージを受けない（0倍）',
   },
 };
@@ -493,8 +493,8 @@ const MATCHUP = {
 const MU_GROUPS = [
   [4, '4×', 'mu4'],
   [2, '2×', 'mu2'],
-  [.5, '1/2×', 'muHalf'],
-  [.25, '1/4×', 'muQuarter'],
+  [.5, '0.5×', 'muHalf'],
+  [.25, '0.25×', 'muQuarter'],
   [0, '0×', 'muZero'],
 ];
 
